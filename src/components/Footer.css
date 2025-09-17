@@ -1,0 +1,109 @@
+.footer {
+    background: rgb(65, 101, 65);
+    color: white;
+    margin-top: 60px;
+    padding: 30px 100px;
+    font-size: 1rem;
+    border-radius: 60px;
+    /* ensures footer takes half screen if page is empty */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.footer-sections {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: flex-start;
+    margin-bottom: 5px;
+}
+
+.footer-section {
+    display: flex;
+    flex-direction: column;
+    min-width: 200px;
+}
+
+.footer-section h4 {
+    margin: 0 0 20px 0;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #fff;
+    position: relative;
+}
+
+.footer-section h4::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: #4caf50;
+    /* green accent underline */
+    margin-top: 6px;
+    border-radius: 3px;
+}
+
+.footer-section a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.97em;
+    transition: all 0.3s ease;
+    padding: 4px 0;
+    border-radius: 4px;
+}
+
+.footer-section a:hover {
+    color: #4caf50;
+    background: rgba(255, 255, 255, 0.05);
+    padding-left: 6px;
+}
+
+.footer-social {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    align-items: center;
+    margin: 5px 0 5px 0;
+}
+
+.footer-social a {
+    color: white;
+    font-size: 1.4em;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.footer-social a:hover {
+    color: #4caf50;
+    transform: scale(1.2);
+}
+
+.footer-copy {
+    text-align: center;
+    margin: 10px 0 0 0;
+    color: #ccc;
+    font-size: 0.85em;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .footer {
+        min-height: auto;
+        padding: 30px 16px;
+    }
+
+    .footer-sections {
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+    }
+
+    .footer-social {
+        justify-content: flex-start;
+    }
+
+    .footer-copy {
+        text-align: left;
+    }
+}

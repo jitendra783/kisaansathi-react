@@ -1,0 +1,54 @@
+.advisors-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #234d20;
+}
+
+.advisors-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.advisor-card {
+    background-color: #e5f2d8;
+    box-shadow: 0 6px 22px rgba(37, 145, 83, 0.14);
+    border-radius: 16px;
+    width: 260px;
+    padding: 16px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    cursor: default;
+    transition: box-shadow 0.3s ease;
+}
+
+.advisor-card:hover {
+    box-shadow: 0 10px 34px rgba(37, 145, 83, 0.3);
+}
+
+.advisor-photo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #259153;
+    box-shadow: 0 2px 8px rgba(37, 145, 83, 0.3);
+}
+
+.advisor-info h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.advisor-info p {
+    margin: 4px 0;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #416841;
+}

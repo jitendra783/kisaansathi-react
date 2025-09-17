@@ -1,0 +1,28 @@
+.about-container {
+    max-width: 700px;
+    margin: 24px auto;
+    padding: 16px 24px;
+    background-color: #f9fafb;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: #1f2937;
+    line-height: 1.6;
+}
+
+.about-container h1 {
+    color: #166534;
+    font-weight: 700;
+    margin-bottom: 16px;
+    font-size: 2rem;
+    text-align: center;
+}
+
+.about-container p {
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+.about-container strong {
+    color: #15803d;
+}
