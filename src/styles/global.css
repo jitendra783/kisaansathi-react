@@ -1,5 +1,39 @@
-body {
+/* Reset and base styles */
+body,
+html,
+#root {
   margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  /* dynamic viewport height for mobile */
+  width: 100%;
   font-family: Arial, sans-serif;
   background: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+}
+
+#root {
+  flex-direction: column;
+  display: flex;
+  min-height: 100dvh;
+}
+
+header {
+  padding: 1rem;
+  background: #418d41;
+  color: white;
+  text-align: center;
+}
+
+.main-content {
+  flex: 1 0 auto;
+  padding: 1rem;
+}
+
+/* Padding bottom so fixed footer does not overlay content on mobile */
+@media (max-width: 600px) {
+  .main-content {
+    padding-bottom: 130px;
+  }
 }

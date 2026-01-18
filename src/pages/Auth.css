@@ -172,3 +172,47 @@
 .signup-link:focus {
     text-decoration: underline;
 }
+
+.profile-loading,
+.profile-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.profile-error {
+    color: red;
+    font-weight: bold;
+    text-align: center;
+}
+
+.spinner {
+    border: 6px solid #f3f3f3;
+    border-top: 6px solid #259153;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 12px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.auth-error {
+    color: red;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 12px;
+}
