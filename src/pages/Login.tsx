@@ -35,7 +35,7 @@ export default function Login() {
 
       const data = await res.json();
 
-      localStorage.setItem("authToken", "");
+      localStorage.setItem("authToken", data.token);
       localStorage.setItem("userEmail", email);
       localStorage.setItem("user", JSON.stringify(data.user));
 

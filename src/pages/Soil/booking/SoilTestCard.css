@@ -1,0 +1,379 @@
+/* ==========================================================
+   SOIL TEST BOOKING CTA
+========================================================== */
+
+.soil-booking-card {
+
+    display: grid;
+
+    grid-template-columns: 1.2fr 0.8fr;
+
+    align-items: center;
+
+    gap: 50px;
+
+    padding: 60px;
+
+    margin: 60px 0;
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    position: relative;
+
+    background: linear-gradient(135deg, #2e7d32, #43a047);
+
+    color: #fff;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .15);
+
+}
+
+/* Background Decoration */
+
+.soil-booking-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 350px;
+
+    height: 350px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, .08);
+
+    right: -120px;
+
+    top: -120px;
+
+}
+
+.soil-booking-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+
+    height: 220px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, .05);
+
+    left: -80px;
+
+    bottom: -80px;
+
+}
+
+/* ==========================================================
+   LEFT
+========================================================== */
+
+.booking-content {
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+.booking-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 18px;
+
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, .15);
+
+    backdrop-filter: blur(8px);
+
+    font-weight: 600;
+
+    margin-bottom: 22px;
+
+}
+
+.booking-content h2 {
+
+    font-size: 44px;
+
+    line-height: 1.2;
+
+    margin-bottom: 18px;
+
+}
+
+.booking-content p {
+
+    font-size: 18px;
+
+    line-height: 1.8;
+
+    opacity: .95;
+
+    margin-bottom: 35px;
+
+    max-width: 650px;
+
+}
+
+/* ==========================================================
+   FEATURES
+========================================================== */
+
+.booking-features {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 40px;
+
+}
+
+.booking-feature {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 16px 18px;
+
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, .12);
+
+    backdrop-filter: blur(8px);
+
+    transition: .3s;
+
+}
+
+.booking-feature:hover {
+
+    transform: translateY(-4px);
+
+    background: rgba(255, 255, 255, .18);
+
+}
+
+.booking-feature span {
+
+    font-size: 24px;
+
+}
+
+/* ==========================================================
+   BUTTON
+========================================================== */
+
+.booking-button {
+
+    background: #fff;
+
+    color: #2e7d32;
+
+    border: none;
+
+    padding: 18px 36px;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    transition: .3s;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .18);
+
+}
+
+.booking-button:hover {
+
+    transform: translateY(-3px);
+
+    background: #f3f3f3;
+
+}
+
+/* ==========================================================
+   IMAGE
+========================================================== */
+
+.booking-image {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+.booking-image img {
+
+    width: 100%;
+
+    max-width: 420px;
+
+    height: auto;
+
+    object-fit: contain;
+
+    animation: bookingFloat 4s ease-in-out infinite;
+
+    filter: drop-shadow(0 20px 35px rgba(0, 0, 0, .25));
+
+}
+
+@keyframes bookingFloat {
+
+    0% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-12px);
+
+    }
+
+    100% {
+
+        transform: translateY(0);
+
+    }
+
+}
+
+/* ==========================================================
+   TABLET
+========================================================== */
+
+@media(max-width:1024px) {
+
+    .soil-booking-card {
+
+        grid-template-columns: 1fr;
+
+        text-align: center;
+
+        padding: 45px;
+
+    }
+
+    .booking-content p {
+
+        margin-left: auto;
+
+        margin-right: auto;
+
+    }
+
+    .booking-features {
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+    .booking-image {
+
+        order: -1;
+
+    }
+
+}
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media(max-width:768px) {
+
+    .soil-booking-card {
+
+        padding: 28px;
+
+        gap: 30px;
+
+    }
+
+    .booking-content h2 {
+
+        font-size: 32px;
+
+    }
+
+    .booking-content p {
+
+        font-size: 16px;
+
+    }
+
+    .booking-features {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .booking-button {
+
+        width: 100%;
+
+    }
+
+    .booking-image img {
+
+        max-width: 280px;
+
+    }
+
+}
+
+@media(max-width:480px) {
+
+    .soil-booking-card {
+
+        padding: 22px;
+
+    }
+
+    .booking-content h2 {
+
+        font-size: 28px;
+
+    }
+
+    .booking-badge {
+
+        font-size: 13px;
+
+    }
+
+}

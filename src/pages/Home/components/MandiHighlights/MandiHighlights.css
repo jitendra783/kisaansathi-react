@@ -1,0 +1,101 @@
+.mandi-section {
+    padding: 80px 6%;
+    background: #f8fbf5;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title span {
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+.section-title h2 {
+    font-size: 40px;
+    margin: 15px 0;
+    color: #1b5e20;
+}
+
+.section-title p {
+    color: #666;
+}
+
+.mandi-table {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+}
+
+.table-header,
+.table-row {
+    display: grid;
+    grid-template-columns: 2fr 2fr 2fr 1fr;
+    padding: 20px 30px;
+    align-items: center;
+}
+
+.table-header {
+    background: #2e7d32;
+    color: #fff;
+    font-weight: 600;
+}
+
+.table-row {
+    border-bottom: 1px solid #eee;
+    transition: .3s;
+}
+
+.table-row:hover {
+    background: #f4fff2;
+}
+
+.table-row small {
+    display: block;
+    color: #888;
+    margin-top: 4px;
+}
+
+.up {
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+.down {
+    color: #d32f2f;
+    font-weight: 600;
+}
+
+.same {
+    color: #ff9800;
+    font-weight: 600;
+}
+
+.mandi-footer {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.mandi-footer button {
+    background: #2e7d32;
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .table-header {
+        display: none;
+    }
+
+    .table-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 20px;
+    }
+}

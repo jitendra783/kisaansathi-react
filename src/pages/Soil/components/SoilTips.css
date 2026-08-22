@@ -1,0 +1,157 @@
+/* ==========================================
+   SOIL TIPS
+========================================== */
+
+.soil-tips-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+
+    gap: 24px;
+
+}
+
+.soil-tip-card {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 18px;
+
+    background: #fff;
+
+    border-radius: 18px;
+
+    padding: 24px;
+
+    border: 1px solid #edf2ee;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .06);
+
+    transition: .3s;
+
+}
+
+.soil-tip-card:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .10);
+
+}
+
+.tip-icon {
+
+    width: 70px;
+
+    height: 70px;
+
+    min-width: 70px;
+
+    border-radius: 18px;
+
+    background: #e8f5e9;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 34px;
+
+}
+
+.tip-content {
+
+    flex: 1;
+
+}
+
+.tip-content h3 {
+
+    margin: 0 0 12px;
+
+    color: #2e7d32;
+
+    font-size: 20px;
+
+}
+
+.tip-content p {
+
+    margin: 0;
+
+    color: #666;
+
+    line-height: 1.7;
+
+    font-size: 15px;
+
+}
+
+.tip-footer {
+
+    margin-top: 18px;
+
+    padding-top: 15px;
+
+    border-top: 1px solid #eee;
+
+}
+
+.tip-footer span {
+
+    display: inline-block;
+
+    padding: 6px 14px;
+
+    border-radius: 30px;
+
+    background: #e8f5e9;
+
+    color: #2e7d32;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+/* ========================= */
+
+@media(max-width:768px) {
+
+    .soil-tips-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .soil-tip-card {
+
+        padding: 20px;
+
+    }
+
+    .tip-icon {
+
+        width: 60px;
+
+        height: 60px;
+
+        min-width: 60px;
+
+        font-size: 28px;
+
+    }
+
+    .tip-content h3 {
+
+        font-size: 18px;
+
+    }
+
+}

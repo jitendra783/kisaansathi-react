@@ -9,10 +9,18 @@ interface RectProps {
   children?: React.ReactNode;
 }
 
-export default function Rect({ width = '200px', height = '120px', color = 'lightgreen', onClick, children }: RectProps) {
+export default function Rect({
+  width = '140px',
+  height = '90px',
+  color = 'lightgreen',
+  onClick,
+  children,
+}: RectProps) {
   return (
     <div className="rect" style={{ width, height, backgroundColor: color }} onClick={onClick}>
       {children}
     </div>
   );
 }
+
+

@@ -1,0 +1,127 @@
+.updates-section {
+    padding: 80px 6%;
+    background: #f8fbf5;
+}
+
+.updates-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-tag {
+    display: inline-block;
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+.updates-header h2 {
+    margin: 20px 0;
+    color: #1b5e20;
+    font-size: 40px;
+}
+
+.updates-header p {
+    color: #666;
+}
+
+.updates-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.updates-tabs button {
+    border: none;
+    background: white;
+    padding: 12px 26px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+}
+
+.updates-tabs .active {
+    background: #2e7d32;
+    color: white;
+}
+
+.updates-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.update-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .06);
+    transition: .35s;
+}
+
+.update-card:hover {
+    transform: translateY(-8px);
+}
+
+.update-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.update-content {
+    padding: 25px;
+}
+
+.update-type {
+    color: #2e7d32;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+.update-content h3 {
+    margin: 15px 0;
+    color: #1b5e20;
+}
+
+.update-content p {
+    color: #666;
+    line-height: 1.7;
+}
+
+.update-footer {
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.update-footer button {
+    border: none;
+    background: #2e7d32;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+@media(max-width:768px) {
+
+    .updates-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .updates-tabs {
+        flex-wrap: wrap;
+    }
+
+    .updates-header h2 {
+        font-size: 30px;
+    }
+
+}

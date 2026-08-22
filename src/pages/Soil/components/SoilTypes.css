@@ -1,0 +1,149 @@
+/* ==========================================
+   SOIL TYPES
+========================================== */
+
+.soil-type-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+
+    gap: 24px;
+
+}
+
+.soil-type-card {
+
+    background: #fff;
+
+    border-radius: 18px;
+
+    padding: 26px;
+
+    border: 1px solid #edf2ee;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .06);
+
+    transition: .3s;
+
+}
+
+.soil-type-card:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .08);
+
+}
+
+.soil-type-icon {
+
+    width: 70px;
+
+    height: 70px;
+
+    border-radius: 18px;
+
+    background: #e8f5e9;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 34px;
+
+    margin-bottom: 20px;
+
+}
+
+.soil-type-card h3 {
+
+    color: #2e7d32;
+
+    margin-bottom: 12px;
+
+    font-size: 24px;
+
+}
+
+.soil-type-card p {
+
+    color: #666;
+
+    line-height: 1.7;
+
+    margin-bottom: 20px;
+
+}
+
+.soil-type-card h4 {
+
+    color: #333;
+
+    margin-bottom: 15px;
+
+}
+
+.crop-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+}
+
+.crop-tag {
+
+    background: #e8f5e9;
+
+    color: #2e7d32;
+
+    padding: 8px 14px;
+
+    border-radius: 30px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: .3s;
+
+}
+
+.crop-tag:hover {
+
+    background: #2e7d32;
+
+    color: #fff;
+
+}
+
+@media(max-width:768px) {
+
+    .soil-type-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .soil-type-card {
+
+        padding: 22px;
+
+    }
+
+    .soil-type-icon {
+
+        width: 60px;
+
+        height: 60px;
+
+        font-size: 28px;
+
+    }
+
+}

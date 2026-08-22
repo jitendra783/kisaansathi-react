@@ -1,144 +1,313 @@
+/* ===========================
+   Container
+=========================== */
+
 .mandi-container {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 2rem 1rem;
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px 20px 60px;
+}
+
+.mandi-container h1 {
+    text-align: center;
+    color: #2e7d32;
+    font-size: 34px;
+    margin-bottom: 20px;
 }
 
 .mandi-intro {
-    margin-bottom: 1.5rem;
-    background: #f5f5f5;
-    padding: 1rem;
-    border-radius: 8px;
-}
-
-.mandi-toggle {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 1rem;
-}
-
-.mandi-toggle button {
-    padding: 0.5rem 1.2rem;
-    border: none;
-    border-radius: 20px;
-    background: #e0e0e0;
-    color: #234d20;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-.mandi-toggle button.active,
-.mandi-toggle button:hover {
-    background: #234d20;
-    color: #fff;
-}
-
-.mandi-cards {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-}
-
-.mandi-card {
-    background: #fff;
-    border: 1px solid #ddd;
+    background: #f7fff8;
+    border-left: 5px solid #43a047;
+    padding: 20px;
     border-radius: 10px;
-    padding: 1rem 2rem;
-    cursor: pointer;
-    transition: box-shadow 0.2s, border 0.2s;
-    font-weight: 500;
+    margin-bottom: 30px;
+    line-height: 1.8;
+    color: #555;
 }
 
-.mandi-card.selected,
-.mandi-card:hover {
-    border: 2px solid #234d20;
-    box-shadow: 0 2px 12px rgba(35, 77, 32, 0.08);
-}
+/* ===========================
+   Dashboard
+=========================== */
 
-.mandi-details {
-    background: #f9f9f9;
-    border-radius: 8px;
-    padding: 1rem;
-    margin-top: 1rem;
-}
-
-.mandi-details table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 16px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #234d20;
-    box-shadow: 0 4px 16px rgba(37, 145, 83, 0.1);
-    border-radius: 12px;
+.mandi-dashboard {
+    background: white;
+    border-radius: 14px;
     overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
 }
 
-.mandi-details thead {
-    background-color: #259153;
+/* ===========================
+   Header
+=========================== */
+
+.dashboard-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.toggle-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.toggle-buttons button {
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #f5f5f5;
+    font-size: 15px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.toggle-buttons button:hover {
+    background: #e8f5e9;
+}
+
+.toggle-buttons button.active {
+    background: #2e7d32;
     color: white;
 }
 
-.mandi-details th,
-.mandi-details td {
-    padding: 14px 18px;
+/* ===========================
+   Filter
+=========================== */
+
+.filter-row {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    flex-wrap: wrap;
+}
+
+.filter-row input {
+    flex: 1;
+    min-width: 280px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 15px;
+    outline: none;
+}
+
+.filter-row input:focus {
+    border-color: #2e7d32;
+}
+
+.filter-row select {
+    min-width: 220px;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: white;
+    font-size: 15px;
+}
+
+/* ===========================
+   Layout
+=========================== */
+
+.dashboard-body {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    min-height: 650px;
+}
+
+/* ===========================
+   Left Panel
+=========================== */
+
+.left-panel {
+    border-right: 1px solid #eee;
+    overflow-y: auto;
+    max-height: 650px;
+    background: #fafafa;
+}
+
+.left-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.left-panel::-webkit-scrollbar-thumb {
+    background: #bbb;
+    border-radius: 10px;
+}
+
+.list-card {
+    padding: 18px 20px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.list-card:hover {
+    background: #f1f8f2;
+}
+
+.list-card.selected {
+    background: #e8f5e9;
+    border-left: 5px solid #2e7d32;
+}
+
+.list-card h4 {
+    margin: 0;
+    color: #2e7d32;
+    font-size: 17px;
+}
+
+.list-card small {
+    color: #777;
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+}
+
+/* ===========================
+   Right Panel
+=========================== */
+
+.right-panel {
+    padding: 30px;
+}
+
+.details-header {
+    margin-bottom: 20px;
+}
+
+.details-header h2 {
+    color: #2e7d32;
+    margin: 0;
+}
+
+/* ===========================
+   Placeholder
+=========================== */
+
+.placeholder {
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: #888;
+}
+
+.placeholder h2 {
+    margin-bottom: 10px;
+}
+
+/* ===========================
+   Table
+=========================== */
+
+.price-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.price-table th {
+    background: #2e7d32;
+    color: white;
+    padding: 14px;
     text-align: left;
-    border-bottom: 1px solid #d6e6ca;
 }
 
-.mandi-details tbody tr:hover {
-    background-color: #e5f2d8;
-    cursor: default;
+.price-table td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
 }
 
-.mandi-details th {
-    font-weight: 700;
-    font-size: 1.1rem;
+.price-table tr:hover {
+    background: #f9fff9;
 }
 
-/* Responsive tweaks */
-@media (max-width: 600px) {
+/* ===========================
+   Empty
+=========================== */
 
-    .mandi-details table,
-    .mandi-details thead,
-    .mandi-details tbody,
-    .mandi-details th,
-    .mandi-details td,
-    .mandi-details tr {
-        display: block;
+.empty-state {
+    padding: 50px;
+    text-align: center;
+    color: #999;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width: 992px) {
+
+    .dashboard-body {
+        grid-template-columns: 1fr;
     }
 
-    .mandi-details thead tr {
-        position: absolute;
-        top: -9999px;
-        left: -9999px;
+    .left-panel {
+        border-right: none;
+        border-bottom: 1px solid #eee;
+        max-height: 300px;
     }
 
-    .mandi-details tr {
-        margin-bottom: 1.2rem;
-        border-radius: 12px;
-        box-shadow: 0 2px 12px rgba(37, 145, 83, 0.1);
-        background-color: #f5f9f5;
-        padding: 14px 18px;
+    .right-panel {
+        padding: 20px;
     }
 
-    .mandi-details td {
-        border: none;
-        position: relative;
-        padding-left: 50%;
-        font-size: 0.95rem;
+}
+
+@media (max-width:768px) {
+
+    .toggle-buttons {
+        flex-direction: column;
     }
 
-    .mandi-details td::before {
-        position: absolute;
-        top: 14px;
-        left: 18px;
-        width: 45%;
-        padding-right: 10px;
-        white-space: nowrap;
-        font-weight: 700;
-        content: attr(data-label);
-        color: #259153;
+    .toggle-buttons button {
+        width: 100%;
     }
+
+    .filter-row {
+        flex-direction: column;
+    }
+
+    .filter-row input,
+    .filter-row select {
+        width: 100%;
+        min-width: auto;
+    }
+
+    .mandi-container h1 {
+        font-size: 28px;
+    }
+
+}
+
+@media (max-width:480px) {
+
+    .right-panel {
+        padding: 15px;
+    }
+
+    .price-table th,
+    .price-table td {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+}
+.filter-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 20px;
+}
+
+.filter-row input {
+    flex: 1;
+    min-width: 260px;
+}
+
+.filter-row select {
+    min-width: 180px;
 }

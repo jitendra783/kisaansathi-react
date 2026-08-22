@@ -1,0 +1,140 @@
+.hourly-section {
+    width: 92%;
+    max-width: 1400px;
+    margin: 60px auto;
+}
+
+.hourly-header {
+    margin-bottom: 30px;
+}
+
+.hourly-tag {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 8px 18px;
+    border-radius: 30px;
+    display: inline-block;
+    font-weight: 600;
+}
+
+.hourly-header h2 {
+    margin: 18px 0 8px;
+    font-size: 36px;
+    color: #1b5e20;
+}
+
+.hourly-header p {
+    color: #666;
+}
+
+.hourly-scroll {
+
+    display: flex;
+
+    gap: 20px;
+
+    overflow-x: auto;
+
+    padding: 10px 0 15px;
+
+}
+
+.hour-card {
+
+    min-width: 170px;
+
+    background: white;
+
+    border-radius: 22px;
+
+    padding: 28px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .06);
+
+    transition: .3s;
+
+    text-align: center;
+
+}
+
+.hour-card:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow: 0 20px 35px rgba(0, 0, 0, .12);
+
+}
+
+.hour-time {
+
+    color: #777;
+
+    font-weight: 600;
+
+}
+
+.hour-icon {
+
+    font-size: 70px;
+
+    color: #fbc02d;
+
+    margin: 15px 0;
+
+}
+
+.hour-card h3 {
+
+    color: #2e7d32;
+
+    font-size: 34px;
+
+    margin-bottom: 18px;
+
+}
+
+.hour-meta {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+}
+
+.hour-meta span {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #666;
+
+}
+
+.hour-meta svg {
+
+    font-size: 22px;
+
+    color: #43a047;
+
+}
+
+.hourly-scroll::-webkit-scrollbar {
+
+    height: 8px;
+
+}
+
+.hourly-scroll::-webkit-scrollbar-thumb {
+
+    background: #cfcfcf;
+
+    border-radius: 20px;
+
+}

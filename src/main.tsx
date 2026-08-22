@@ -1,16 +1,19 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import App from "./App";
-import { AuthProvider } from "./context/AuthContext";
 import { Toaster } from "react-hot-toast";
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
+import App from "./App";
+import "./index.css";
+
+import { AuthProvider } from "./context/AuthContext";
+
+ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
     <BrowserRouter>
       <AuthProvider>
         <App />
-        <Toaster position="top-center" reverseOrder={false} />
+        <Toaster />
       </AuthProvider>
     </BrowserRouter>
   </React.StrictMode>

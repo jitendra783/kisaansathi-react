@@ -1,12 +1,14 @@
 {
-  "name": "kisan-sathi-rect",
+  "name": "kisaan-sathi-frontend",
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "vite --host",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host",
+    "lint": "eslint . --ext ts,tsx --max-warnings 0"
   },
+
   "dependencies": {
     "lucide-react": "^0.543.0",
     "react": "^18.2.0",
@@ -16,10 +18,10 @@
     "react-router-dom": "^6.14.1"
   },
   "devDependencies": {
-    "@types/react": "^19.1.12",
-    "@types/react-dom": "^19.1.9",
-    "@vitejs/plugin-react": "^4.0.0",
-    "typescript": "^5.0.0",
-    "vite": "^4.4.0"
+    "@types/react": "^18.2.79",
+    "@types/react-dom": "^18.2.25",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.8.2",
+    "vite": "^8.1.0"
   }
 }

@@ -1,104 +1,298 @@
+/* ===================================
+   SOCIAL/COMMUNITY PAGES RESPONSIVE DESIGN
+   Mobile-First Approach
+   =================================== */
+
 .community-container {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 0 20px;
+    max-width: 100%;
+    width: 100%;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: #234d20;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+@media (min-width: 640px) {
+    .community-container {
+        max-width: 95%;
+        margin: 2rem auto;
+        padding: 0 1.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .community-container {
+        max-width: 900px;
+        margin: 2.5rem auto;
+        padding: 0 1.5rem;
+    }
 }
 
 .community-container h1 {
-    font-size: 2.4rem;
-    margin-bottom: 20px;
+    font-size: 1.75rem;
+    margin-bottom: 1.25rem;
     font-weight: 700;
     text-align: center;
 }
 
+@media (min-width: 640px) {
+    .community-container h1 {
+        font-size: 2.1rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .community-container h1 {
+        font-size: 2.4rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
 .community-intro {
-    margin-bottom: 28px;
+    margin-bottom: 1.5rem;
     text-align: center;
-    font-size: 1.15rem;
+    font-size: 0.95rem;
     line-height: 1.5;
+}
+
+@media (min-width: 640px) {
+    .community-intro {
+        margin-bottom: 1.75rem;
+        font-size: 1.05rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .community-intro {
+        margin-bottom: 1.875rem;
+        font-size: 1.15rem;
+    }
 }
 
 .community-cards {
     display: flex;
     justify-content: center;
-    gap: 20px;
+    gap: 0.75rem;
     flex-wrap: wrap;
-    margin-bottom: 30px;
+    margin-bottom: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .community-cards {
+        gap: 1.25rem;
+        margin-bottom: 2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .community-cards {
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
 }
 
 .community-card {
     cursor: pointer;
-    padding: 16px 28px;
-    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
     background-color: #e2f0d9;
-    box-shadow: 0 4px 12px rgba(37, 145, 83, 0.15);
+    box-shadow: 0 2px 8px rgba(37, 145, 83, 0.12);
     font-weight: 700;
-    font-size: 1.1rem;
+    font-size: 0.9rem;
     color: #2c5d2f;
     user-select: none;
     transition: background-color 0.25s, box-shadow 0.25s;
-    min-width: 120px;
+    min-width: 100px;
     text-align: center;
+}
+
+@media (min-width: 640px) {
+    .community-card {
+        padding: 0.875rem 1.5rem;
+        border-radius: 11px;
+        font-size: 1rem;
+        min-width: 110px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .community-card {
+        padding: 1rem 1.75rem;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        min-width: 120px;
+    }
 }
 
 .community-card:hover {
     background-color: #c8e6bb;
-    box-shadow: 0 6px 18px rgba(37, 145, 83, 0.3);
+    box-shadow: 0 4px 14px rgba(37, 145, 83, 0.2);
+}
+
+@media (min-width: 1024px) {
+    .community-card:hover {
+        box-shadow: 0 6px 18px rgba(37, 145, 83, 0.3);
+    }
 }
 
 .community-card.selected {
     background-color: #259153;
     color: #ffffff;
-    box-shadow: 0 6px 24px rgba(37, 145, 83, 0.6);
+    box-shadow: 0 3px 12px rgba(37, 145, 83, 0.35);
+}
+
+@media (min-width: 1024px) {
+    .community-card.selected {
+        box-shadow: 0 6px 24px rgba(37, 145, 83, 0.6);
+    }
 }
 
 .community-details {
     border-top: 2px solid #259153;
-    padding-top: 24px;
-    max-width: 700px;
+    padding-top: 1.5rem;
+    max-width: 100%;
     margin: 0 auto;
-    font-size: 1.1rem;
+    font-size: 0.95rem;
     line-height: 1.6;
     color: #2d5837;
 }
 
-.community-details h3 {
-    margin-bottom: 14px;
-    font-weight: 700;
-    color: #234d20;
-    font-size: 1.5rem;
+@media (min-width: 640px) {
+    .community-details {
+        padding-top: 1.75rem;
+        max-width: 95%;
+        font-size: 1rem;
+    }
 }
 
-/* Feeds Page */
+@media (min-width: 1024px) {
+    .community-details {
+        padding-top: 1.875rem;
+        max-width: 700px;
+        font-size: 1.1rem;
+    }
+}
+
+.community-details h3 {
+    margin-bottom: 1rem;
+    font-weight: 700;
+    color: #234d20;
+    font-size: 1.3rem;
+}
+
+@media (min-width: 640px) {
+    .community-details h3 {
+        margin-bottom: 1.125rem;
+        font-size: 1.4rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .community-details h3 {
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+    }
+}
+
+/* ===================================
+   FEEDS PAGE SPECIFIC STYLES
+   =================================== */
 
 .feeds-page {
-    max-width: 700px;
-    margin: 0 auto 60px auto;
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto 2rem auto;
+    padding: 0 1rem;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: #234d20;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+@media (min-width: 640px) {
+    .feeds-page {
+        max-width: 95%;
+        margin-bottom: 2.5rem;
+        padding: 0 1.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .feeds-page {
+        max-width: 700px;
+        margin: 0 auto 3.75rem auto;
+        padding: 0;
+    }
 }
 
 .feeds-page h2 {
-    font-size: 2rem;
+    font-size: 1.6rem;
     font-weight: 700;
-    margin-bottom: 24px;
+    margin-bottom: 1.5rem;
     text-align: center;
+}
+
+@media (min-width: 640px) {
+    .feeds-page h2 {
+        font-size: 1.85rem;
+        margin-bottom: 1.75rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .feeds-page h2 {
+        font-size: 2rem;
+        margin-bottom: 1.875rem;
+    }
 }
 
 .feed-card {
     background-color: #f0f8eb;
-    border-radius: 14px;
-    padding: 16px 20px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 14px rgba(37, 145, 83, 0.12);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 1px 8px rgba(37, 145, 83, 0.1);
+}
+
+@media (min-width: 640px) {
+    .feed-card {
+        border-radius: 12px;
+        padding: 1.25rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 2px 10px rgba(37, 145, 83, 0.12);
+    }
+}
+
+@media (min-width: 1024px) {
+    .feed-card {
+        border-radius: 14px;
+        padding: 1.3rem 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 2px 14px rgba(37, 145, 83, 0.12);
+    }
 }
 
 .feed-card p {
-    margin: 0 0 10px 0;
-    font-size: 1rem;
+    margin: 0 0 0.75rem 0;
+    font-size: 0.95rem;
     color: #2b5a2e;
+}
+
+@media (min-width: 640px) {
+    .feed-card p {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .feed-card p {
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
+    }
 }
 
 .feed-card b {
@@ -110,43 +304,64 @@
     background-color: #259153;
     color: white;
     border: none;
-    border-radius: 12px;
-    padding: 8px 18px;
+    border-radius: 8px;
+    padding: 0.6rem 1.25rem;
     cursor: pointer;
     font-weight: 600;
-    box-shadow: 0 4px 14px rgba(37, 145, 83, 0.35);
-    transition: background-color 0.3s ease;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 8px rgba(37, 145, 83, 0.25);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (min-width: 640px) {
+    .feed-card button {
+        border-radius: 10px;
+        padding: 0.65rem 1.4rem;
+        font-size: 0.95rem;
+        box-shadow: 0 3px 10px rgba(37, 145, 83, 0.3);
+    }
+}
+
+@media (min-width: 1024px) {
+    .feed-card button {
+        border-radius: 12px;
+        padding: 0.5rem 1.125rem;
+        font-size: 1rem;
+        box-shadow: 0 4px 14px rgba(37, 145, 83, 0.35);
+    }
 }
 
 .feed-card button:hover,
 .feed-card button:focus {
     background-color: #1b6c3b;
     outline: none;
+    box-shadow: 0 4px 14px rgba(37, 145, 83, 0.4);
 }
 
 .feed-card div p {
-    font-size: 0.95rem;
-    margin-left: 12px;
+    font-size: 0.9rem;
+    margin-left: 0.75rem;
     color: #406830;
-    line-height: 1.3;
+    line-height: 1.4;
+}
+
+@media (min-width: 640px) {
+    .feed-card div p {
+        font-size: 0.95rem;
+        margin-left: 1rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .feed-card div p {
+        font-size: 0.95rem;
+        margin-left: 0.75rem;
+    }
 }
 
 .feed-card div button {
-    margin-top: 10px;
+    margin-top: 0.75rem;
 }
-
-/* Responsive */
-
-@media (max-width: 700px) {
-    .community-cards {
-        justify-content: center;
-    }
-
-    .community-card {
-        min-width: 100px;
-        padding: 14px 20px;
-        font-size: 1rem;
-    }
 
     .community-details,
     .feeds-page {

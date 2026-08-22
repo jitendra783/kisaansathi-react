@@ -1,0 +1,135 @@
+/* ==========================================
+   SOIL RECOMMENDATION
+========================================== */
+
+.recommendation-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+    gap: 24px;
+
+}
+
+.recommendation-card {
+
+    background: #fff;
+
+    border-radius: 18px;
+
+    padding: 24px;
+
+    border: 1px solid #edf2ee;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .06);
+
+    transition: .3s;
+
+}
+
+.recommendation-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .08);
+
+}
+
+.recommendation-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+
+}
+
+.recommendation-icon {
+
+    width: 55px;
+
+    height: 55px;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background: #e8f5e9;
+
+    font-size: 28px;
+
+}
+
+.recommendation-header h3 {
+
+    color: #2e7d32;
+
+    font-size: 20px;
+
+    margin: 0;
+
+}
+
+.recommendation-card ul {
+
+    list-style: none;
+
+    padding: 0;
+
+    margin: 0;
+
+}
+
+.recommendation-card li {
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #f1f1f1;
+
+    color: #555;
+
+    font-size: 15px;
+
+}
+
+.recommendation-card li:last-child {
+
+    border-bottom: none;
+
+}
+
+.irrigation-box {
+
+    padding: 18px;
+
+    background: #e8f5e9;
+
+    color: #2e7d32;
+
+    border-radius: 12px;
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+    line-height: 1.6;
+
+}
+
+@media(max-width:768px) {
+
+    .recommendation-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}

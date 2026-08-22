@@ -1,51 +1,138 @@
+/* ===================================
+   CONTACT FORM RESPONSIVE DESIGN
+   Mobile-First Approach
+   =================================== */
+
 .contact-whatsapp-container {
     display: flex;
-    gap: 40px;
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 20px;
+    gap: 1.5rem;
+    max-width: 100%;
+    width: 100%;
+    margin: 1.5rem auto;
+    padding: 1rem;
     box-sizing: border-box;
     flex-wrap: wrap;
-    /* for responsiveness */
+    overflow-x: hidden;
+}
+
+@media (min-width: 640px) {
+    .contact-whatsapp-container {
+        gap: 2rem;
+        max-width: 95%;
+        margin: 2rem auto;
+        padding: 1.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .contact-whatsapp-container {
+        gap: 2.5rem;
+        max-width: 900px;
+        margin: 2.5rem auto;
+        padding: 1.5rem;
+    }
 }
 
 /* Contact Form Styles */
 
 .contact-form {
-    flex: 1 1 40%;
+    flex: 1 1 100%;
     background-color: #f5f9f5;
-    padding: 28px 32px;
-    border-radius: 16px;
-    box-shadow: 0 6px 28px rgba(37, 145, 83, 0.12);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(37, 145, 83, 0.1);
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 1rem;
+}
+
+@media (min-width: 640px) {
+    .contact-form {
+        flex: 1 1 45%;
+        padding: 1.75rem 2rem;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(37, 145, 83, 0.11);
+        gap: 1.1rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .contact-form {
+        flex: 1 1 40%;
+        padding: 1.75rem 2rem;
+        border-radius: 16px;
+        box-shadow: 0 6px 28px rgba(37, 145, 83, 0.12);
+        gap: 1.125rem;
+    }
 }
 
 .contact-form h2 {
-    font-size: 2rem;
+    font-size: 1.5rem;
     font-weight: 700;
-    margin-bottom: 20px;
+    margin-bottom: 1rem;
     color: #259153;
     text-align: center;
 }
 
+@media (min-width: 640px) {
+    .contact-form h2 {
+        font-size: 1.75rem;
+        margin-bottom: 1.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .contact-form h2 {
+        font-size: 2rem;
+        margin-bottom: 1.25rem;
+    }
+}
+
 .contact-form label {
     font-weight: 600;
-    font-size: 1.05rem;
+    font-size: 0.95rem;
+}
+
+@media (min-width: 640px) {
+    .contact-form label {
+        font-size: 0.975rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .contact-form label {
+        font-size: 1.05rem;
+    }
 }
 
 .contact-form input,
 .contact-form textarea {
-    padding: 12px 16px;
-    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
     border: 2px solid #8fbc8f;
-    border-radius: 12px;
+    border-radius: 8px;
     outline: none;
     resize: vertical;
-    transition: border-color 0.3s ease;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
     color: #234d20;
     font-family: inherit;
+}
+
+@media (min-width: 640px) {
+    .contact-form input,
+    .contact-form textarea {
+        padding: 0.875rem 1rem;
+        border-radius: 10px;
+        font-size: 1rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .contact-form input,
+    .contact-form textarea {
+        padding: 0.75rem 1rem;
+        border-radius: 12px;
+    }
 }
 
 .contact-form input::placeholder,
@@ -56,48 +143,105 @@
 .contact-form input:focus,
 .contact-form textarea:focus {
     border-color: #259153;
+    box-shadow: 0 0 0 3px rgba(37, 145, 83, 0.1);
 }
 
 .contact-submit-btn {
-    padding: 14px 0;
+    padding: 0.875rem 0;
     background-color: #259153;
     color: white;
     font-weight: 700;
-    font-size: 1.15rem;
+    font-size: 1rem;
     border: none;
-    border-radius: 16px;
+    border-radius: 8px;
     cursor: pointer;
-    box-shadow: 0 5px 20px rgba(37, 145, 83, 0.35);
-    transition: background-color 0.3s ease;
-    margin-top: 8px;
+    box-shadow: 0 2px 8px rgba(37, 145, 83, 0.25);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    margin-top: 0.5rem;
+    touch-action: manipulation;
+}
+
+@media (min-width: 640px) {
+    .contact-submit-btn {
+        border-radius: 12px;
+        padding: 0.875rem 0;
+        font-size: 1.05rem;
+        box-shadow: 0 3px 12px rgba(37, 145, 83, 0.3);
+        margin-top: 0.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .contact-submit-btn {
+        border-radius: 16px;
+        padding: 0.875rem 0;
+        font-size: 1.15rem;
+        box-shadow: 0 5px 20px rgba(37, 145, 83, 0.35);
+        margin-top: 0.5rem;
+    }
 }
 
 .contact-submit-btn:hover,
 .contact-submit-btn:focus {
     background-color: #1b6c3b;
     outline: none;
+    box-shadow: 0 4px 16px rgba(37, 145, 83, 0.4);
 }
 
 .contact-status {
-    margin-top: 16px;
+    margin-top: 1rem;
     font-weight: 700;
     color: #3c763d;
     text-align: center;
+    font-size: 0.95rem;
+}
+
+@media (min-width: 640px) {
+    .contact-status {
+        font-size: 1rem;
+    }
 }
 
 /* WhatsApp Card Styles */
 
 .whatsapp-card {
-    margin-top: 200px;
-    flex: 1 1 35%;
-    /* WhatsApp card takes about 35% width */
-    max-width: 320px;
+    margin-top: 1.5rem;
+    flex: 1 1 100%;
+    max-width: 100%;
     background-color: #25d366;
-    padding: 24px 20px;
-    border-radius: 14px;
-    box-shadow: 0 6px 28px rgba(37, 149, 86, 0.5);
+    padding: 1.5rem 1.25rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(37, 149, 86, 0.3);
     color: white;
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+@media (min-width: 640px) {
+    .whatsapp-card {
+        margin-top: 0;
+        flex: 1 1 40%;
+        max-width: 300px;
+        padding: 1.75rem 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(37, 149, 86, 0.35);
+        gap: 1.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .whatsapp-card {
+        margin-top: 0;
+        flex: 1 1 35%;
+        max-width: 320px;
+        padding: 1.5rem 1.25rem;
+        border-radius: 14px;
+        box-shadow: 0 6px 28px rgba(37, 149, 86, 0.5);
+    }
+}
     flex-direction: column;
     align-items: center;
     font-weight: 700;

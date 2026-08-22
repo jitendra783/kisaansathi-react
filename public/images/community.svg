@@ -1,0 +1,62 @@
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="300" height="300" fill="#e8f5e9"/>
+  
+  <!-- Person 1 (left) -->
+  <circle cx="70" cy="60" r="18" fill="#d4a574"/>
+  <rect x="58" y="80" width="24" height="35" fill="#259153"/>
+  <rect x="58" y="115" width="11" height="35" fill="#d4a574"/>
+  <rect x="71" y="115" width="11" height="35" fill="#d4a574"/>
+  
+  <!-- Person 2 (center-left) -->
+  <circle cx="130" cy="50" r="20" fill="#d4a574"/>
+  <rect x="116" y="72" width="28" height="40" fill="#8d6e63"/>
+  <rect x="116" y="112" width="12" height="40" fill="#d4a574"/>
+  <rect x="132" y="112" width="12" height="40" fill="#d4a574"/>
+  
+  <!-- Person 3 (center-right) -->
+  <circle cx="190" cy="55" r="19" fill="#d4a574"/>
+  <rect x="177" y="76" width="26" height="37" fill="#4caf50"/>
+  <rect x="177" y="113" width="11" height="35" fill="#d4a574"/>
+  <rect x="192" y="113" width="11" height="35" fill="#d4a574"/>
+  
+  <!-- Person 4 (right) -->
+  <circle cx="250" cy="62" r="17" fill="#d4a574"/>
+  <rect x="239" y="81" width="22" height="33" fill="#259153"/>
+  <rect x="239" y="114" width="10" height="33" fill="#d4a574"/>
+  <rect x="251" y="114" width="10" height="33" fill="#d4a574"/>
+  
+  <!-- Speech bubbles for interaction -->
+  <ellipse cx="100" cy="165" rx="30" ry="25" fill="#fff" stroke="#259153" stroke-width="2"/>
+  <polygon points="130,175 140,185 125,180" fill="#fff" stroke="#259153" stroke-width="2"/>
+  <circle cx="110" cy="162" r="3" fill="#259153"/>
+  <circle cx="100" cy="168" r="3" fill="#259153"/>
+  <circle cx="90" cy="165" r="3" fill="#259153"/>
+  
+  <ellipse cx="200" cy="170" rx="30" ry="25" fill="#fff" stroke="#259153" stroke-width="2"/>
+  <polygon points="170,180 160,190 175,185" fill="#fff" stroke="#259153" stroke-width="2"/>
+  <circle cx="195" cy="168" r="3" fill="#259153"/>
+  <circle cx="205" cy="172" r="3" fill="#259153"/>
+  <circle cx="210" cy="165" r="3" fill="#259153"/>
+  
+  <!-- Connection lines showing community -->
+  <line x1="88" y1="90" x2="130" y2="90" stroke="#259153" stroke-width="2" opacity="0.5"/>
+  <line x1="148" y1="85" x2="190" y2="90" stroke="#259153" stroke-width="2" opacity="0.5"/>
+  <line x1="208" y1="92" x2="250" y2="85" stroke="#259153" stroke-width="2" opacity="0.5"/>
+  
+  <!-- Hands raised (showing participation) -->
+  <line x1="80" y1="75" x2="75" y2="55" stroke="#d4a574" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="72" cy="50" r="4" fill="#d4a574"/>
+  
+  <line x1="210" y1="76" x2="220" y2="50" stroke="#d4a574" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="223" cy="45" r="4" fill="#d4a574"/>
+  
+  <!-- Heart symbols (community love) -->
+  <path d="M 50 220 Q 50 215 55 215 Q 60 215 60 220 Q 60 215 65 215 Q 70 215 70 220 Q 70 230 60 237 Q 50 230 50 220" fill="#ff6b6b"/>
+  
+  <path d="M 240 215 Q 240 210 245 210 Q 250 210 250 215 Q 250 210 255 210 Q 260 210 260 215 Q 260 225 250 232 Q 240 225 240 215" fill="#ff6b6b"/>
+  
+  <!-- Text -->
+  <text x="150" y="270" font-size="16" fill="#259153" text-anchor="middle" font-weight="bold">Community & Social</text>
+  <text x="150" y="290" font-size="12" fill="#666" text-anchor="middle">Share & Connect</text>
+</svg>

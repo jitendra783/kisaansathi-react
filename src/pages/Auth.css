@@ -1,153 +1,348 @@
+/* ===================================
+   AUTH PAGES RESPONSIVE DESIGN
+   Mobile-First Approach
+   =================================== */
+
 .auth-container {
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 80vh;
-    padding: 20px;
+    padding: 1rem;
     background: #f1f8ee;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .auth-form {
     background: #ffffff;
-    padding: 36px 32px;
-    border-radius: 16px;
-    box-shadow: 0 8px 30px rgba(37, 145, 83, 0.2);
-    width: 400px;
-    max-width: 95vw;
+    padding: 1.75rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(37, 145, 83, 0.15);
+    width: 100%;
+    max-width: 360px;
     box-sizing: border-box;
 }
 
+@media (min-width: 640px) {
+    .auth-form {
+        padding: 2rem 2rem;
+        border-radius: 14px;
+        max-width: 380px;
+        box-shadow: 0 6px 20px rgba(37, 145, 83, 0.18);
+    }
+}
+
+@media (min-width: 1024px) {
+    .auth-form {
+        padding: 2.25rem 2rem;
+        border-radius: 16px;
+        max-width: 400px;
+        box-shadow: 0 8px 30px rgba(37, 145, 83, 0.2);
+    }
+}
+
 .auth-form h2 {
-    margin-bottom: 28px;
+    margin-bottom: 1.5rem;
     color: #259153;
     text-align: center;
     font-weight: 700;
-    font-size: 1.8rem;
+    font-size: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .auth-form h2 {
+        font-size: 1.6rem;
+        margin-bottom: 1.75rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .auth-form h2 {
+        font-size: 1.8rem;
+        margin-bottom: 1.75rem;
+    }
 }
 
 .auth-form label {
     display: block;
-    margin-bottom: 18px;
+    margin-bottom: 1rem;
     font-weight: 600;
     color: #234d20;
-    font-size: 1.05rem;
+    font-size: 0.95rem;
+}
+
+@media (min-width: 640px) {
+    .auth-form label {
+        font-size: 1rem;
+        margin-bottom: 1.1rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .auth-form label {
+        font-size: 1.05rem;
+        margin-bottom: 1.125rem;
+    }
 }
 
 .auth-form input {
     width: 100%;
-    padding: 12px 16px;
+    padding: 0.75rem 1rem;
     font-size: 1rem;
-    margin-top: 6px;
+    margin-top: 0.4rem;
     border: 2px solid #8fbc8f;
-    border-radius: 12px;
+    border-radius: 10px;
     outline: none;
     box-sizing: border-box;
-    transition: border-color 0.3s;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+@media (min-width: 640px) {
+    .auth-form input {
+        padding: 0.875rem 1rem;
+        border-radius: 11px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .auth-form input {
+        padding: 0.75rem 1rem;
+        border-radius: 12px;
+    }
 }
 
 .auth-form input:focus {
     border-color: #259153;
+    box-shadow: 0 0 0 3px rgba(37, 145, 83, 0.1);
 }
 
 .auth-submit-btn {
     width: 100%;
-    padding: 16px 0;
-    margin-top: 20px;
+    padding: 1rem 0;
+    margin-top: 1.25rem;
     background-color: #259153;
     border: none;
-    border-radius: 16px;
+    border-radius: 10px;
     color: white;
     font-weight: 700;
-    font-size: 1.1rem;
+    font-size: 1rem;
     cursor: pointer;
-    box-shadow: 0 4px 16px rgba(37, 145, 83, 0.5);
-    transition: background-color 0.3s ease;
+    box-shadow: 0 3px 12px rgba(37, 145, 83, 0.3);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    touch-action: manipulation;
+}
+
+@media (min-width: 640px) {
+    .auth-submit-btn {
+        border-radius: 12px;
+        padding: 1.1rem 0;
+        font-size: 1.05rem;
+        box-shadow: 0 4px 14px rgba(37, 145, 83, 0.4);
+    }
+}
+
+@media (min-width: 1024px) {
+    .auth-submit-btn {
+        border-radius: 16px;
+        padding: 1rem 0;
+        font-size: 1.1rem;
+        box-shadow: 0 4px 16px rgba(37, 145, 83, 0.5);
+    }
 }
 
 .auth-submit-btn:hover,
 .auth-submit-btn:focus {
     background-color: #1b6c3b;
     outline: none;
+    box-shadow: 0 4px 20px rgba(37, 145, 83, 0.5);
+}
+
+.auth-submit-btn:active {
+    transform: scale(0.98);
 }
 
 .auth-link {
     display: block;
-    margin-top: 20px;
+    margin-top: 1.25rem;
     text-align: center;
     font-weight: 600;
     color: #259153;
     text-decoration: none;
-    font-size: 1rem;
+    font-size: 0.95rem;
+}
+
+@media (min-width: 640px) {
+    .auth-link {
+        font-size: 0.975rem;
+        margin-top: 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .auth-link {
+        font-size: 1rem;
+    }
 }
 
 .auth-link:hover,
 .auth-link:focus {
     text-decoration: underline;
+    color: #1b6c3b;
 }
+
+/* ===================================
+   SIGNUP FORM SPECIFIC STYLES
+   =================================== */
+
 .signup-container {
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 80vh;
-    padding: 20px;
+    padding: 1rem;
     background: #f1f8ee;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .signup-form {
     background: #ffffff;
-    padding: 25px 24px;
-    border-radius: 16px;
-    box-shadow: 0 8px 30px rgba(37, 145, 83, 0.2);
-    width: 500px;
-    max-width: 95vw;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(37, 145, 83, 0.15);
+    width: 100%;
+    max-width: 360px;
     box-sizing: border-box;
 }
 
+@media (min-width: 640px) {
+    .signup-form {
+        padding: 1.75rem;
+        max-width: 420px;
+        border-radius: 14px;
+        box-shadow: 0 6px 20px rgba(37, 145, 83, 0.18);
+    }
+}
+
+@media (min-width: 1024px) {
+    .signup-form {
+        padding: 1.875rem 1.875rem;
+        max-width: 480px;
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(37, 145, 83, 0.2);
+    }
+}
+
 .signup-form h2 {
-    margin-bottom: 25px;
+    margin-bottom: 1.5rem;
     color: #259153;
     text-align: center;
     font-weight: 700;
-    font-size: 1.8rem;
+    font-size: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .signup-form h2 {
+        font-size: 1.6rem;
+        margin-bottom: 1.75rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .signup-form h2 {
+        font-size: 1.8rem;
+        margin-bottom: 1.75rem;
+    }
 }
 
 .signup-form label {
     display: block;
-    margin-bottom: 12px;
+    margin-bottom: 0.75rem;
     font-weight: 600;
     color: #234d20;
-    font-size: 1.05rem;
+    font-size: 0.95rem;
+}
+
+@media (min-width: 640px) {
+    .signup-form label {
+        font-size: 1rem;
+        margin-bottom: 0.875rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .signup-form label {
+        font-size: 1.05rem;
+        margin-bottom: 0.75rem;
+    }
 }
 
 .signup-form input {
     width: 100%;
-    padding: 12px 16px;
+    padding: 0.7rem 0.875rem;
     font-size: 1rem;
-    margin-top: 6px;
+    margin-top: 0.3rem;
+    margin-bottom: 0.75rem;
     border: 2px solid #8fbc8f;
-    border-radius: 12px;
+    border-radius: 10px;
     outline: none;
     box-sizing: border-box;
-    transition: border-color 0.3s;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+@media (min-width: 640px) {
+    .signup-form input {
+        padding: 0.75rem 1rem;
+        margin-bottom: 0.875rem;
+        border-radius: 11px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .signup-form input {
+        padding: 0.75rem 1rem;
+        border-radius: 12px;
+        margin-bottom: 0.75rem;
+    }
 }
 
 .signup-form input:focus {
     border-color: #259153;
+    box-shadow: 0 0 0 3px rgba(37, 145, 83, 0.1);
 }
 
 .signup-submit-btn {
     width: 100%;
-    padding: 16px 0;
-    margin-top: 20px;
+    padding: 1rem 0;
+    margin-top: 1.25rem;
     background-color: #259153;
     border: none;
-    border-radius: 16px;
+    border-radius: 10px;
     color: white;
     font-weight: 700;
-    font-size: 1.1rem;
+    font-size: 1rem;
     cursor: pointer;
+    box-shadow: 0 3px 12px rgba(37, 145, 83, 0.3);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    touch-action: manipulation;
+}
+
+@media (min-width: 640px) {
+    .signup-submit-btn {
+        border-radius: 12px;
+        padding: 1.1rem 0;
+        font-size: 1.05rem;
+        box-shadow: 0 4px 14px rgba(37, 145, 83, 0.4);
+    }
+}
+
+@media (min-width: 1024px) {
+    .signup-submit-btn {
+        border-radius: 16px;
+        padding: 1rem 0;
+        font-size: 1.1rem;
+        box-shadow: 0 4px 16px rgba(37, 145, 83, 0.5);
+    }
+}
     box-shadow: 0 4px 16px rgba(37, 145, 83, 0.5);
     transition: background-color 0.3s ease;
 }

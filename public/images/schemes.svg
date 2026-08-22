@@ -1,0 +1,70 @@
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="300" height="300" fill="#f5f5f5"/>
+  
+  <!-- Government building -->
+  <rect x="50" y="80" width="200" height="140" fill="#b0a080" stroke="#666" stroke-width="2"/>
+  
+  <!-- Roof -->
+  <polygon points="50,80 150,20 250,80" fill="#8b7355" stroke="#666" stroke-width="2"/>
+  
+  <!-- Dome/cupola on roof -->
+  <circle cx="150" cy="35" r="12" fill="#d4af37" stroke="#999" stroke-width="1"/>
+  <path d="M 140 35 Q 150 25 160 35" fill="#ffeb3b" stroke="#d4af37" stroke-width="1"/>
+  
+  <!-- Door -->
+  <rect x="130" y="160" width="40" height="60" fill="#8b4513" stroke="#666" stroke-width="2"/>
+  <circle cx="168" cy="190" r="3" fill="#d4af37"/>
+  
+  <!-- Windows -->
+  <rect x="70" y="100" width="25" height="25" fill="#87ceeb" stroke="#666" stroke-width="1"/>
+  <line x1="82" y1="100" x2="82" y2="125" stroke="#666" stroke-width="1"/>
+  <line x1="70" y1="112" x2="95" y2="112" stroke="#666" stroke-width="1"/>
+  
+  <rect x="115" y="100" width="25" height="25" fill="#87ceeb" stroke="#666" stroke-width="1"/>
+  <line x1="127" y1="100" x2="127" y2="125" stroke="#666" stroke-width="1"/>
+  <line x1="115" y1="112" x2="140" y2="112" stroke="#666" stroke-width="1"/>
+  
+  <rect x="160" y="100" width="25" height="25" fill="#87ceeb" stroke="#666" stroke-width="1"/>
+  <line x1="172" y1="100" x2="172" y2="125" stroke="#666" stroke-width="1"/>
+  <line x1="160" y1="112" x2="185" y2="112" stroke="#666" stroke-width="1"/>
+  
+  <rect x="205" y="100" width="25" height="25" fill="#87ceeb" stroke="#666" stroke-width="1"/>
+  <line x1="217" y1="100" x2="217" y2="125" stroke="#666" stroke-width="1"/>
+  <line x1="205" y1="112" x2="230" y2="112" stroke="#666" stroke-width="1"/>
+  
+  <!-- Flag pole -->
+  <rect x="145" y="15" width="3" height="25" fill="#8b4513"/>
+  
+  <!-- Flag -->
+  <rect x="148" y="15" width="35" height="20" fill="#ff6b35" stroke="#333" stroke-width="1"/>
+  <circle cx="155" cy="22" r="2" fill="#fff"/>
+  <circle cx="165" cy="22" r="2" fill="#fff"/>
+  <circle cx="175" cy="22" r="2" fill="#fff"/>
+  
+  <!-- Ground -->
+  <rect x="40" y="220" width="220" height="80" fill="#90ee90"/>
+  
+  <!-- Document/certificate in front -->
+  <rect x="70" y="180" width="60" height="45" fill="#fff" stroke="#259153" stroke-width="2" rx="3"/>
+  <line x1="75" y1="190" x2="125" y2="190" stroke="#259153" stroke-width="1"/>
+  <line x1="75" y1="195" x2="120" y2="195" stroke="#259153" stroke-width="1"/>
+  <line x1="75" y1="200" x2="125" y2="200" stroke="#259153" stroke-width="1"/>
+  <line x1="75" y1="210" x2="115" y2="210" stroke="#259153" stroke-width="1"/>
+  
+  <!-- Seal on certificate -->
+  <circle cx="115" cy="215" r="5" fill="#d4af37" stroke="#d4af37" stroke-width="1"/>
+  
+  <!-- Another document -->
+  <rect x="170" y="185" width="60" height="45" fill="#fff" stroke="#259153" stroke-width="2" rx="3"/>
+  <line x1="175" y1="195" x2="225" y2="195" stroke="#259153" stroke-width="1"/>
+  <line x1="175" y1="200" x2="220" y2="200" stroke="#259153" stroke-width="1"/>
+  <line x1="175" y1="205" x2="225" y2="205" stroke="#259153" stroke-width="1"/>
+  <line x1="175" y1="215" x2="215" y2="215" stroke="#259153" stroke-width="1"/>
+  
+  <!-- Seal on second certificate -->
+  <circle cx="215" cy="220" r="5" fill="#d4af37" stroke="#d4af37" stroke-width="1"/>
+  
+  <!-- Text -->
+  <text x="150" y="280" font-size="16" fill="#259153" text-anchor="middle" font-weight="bold">Government Schemes</text>
+</svg>
