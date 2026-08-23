@@ -11,12 +11,12 @@ const MandiHighlights: React.FC = () => {
 
       <div className="section-title">
 
-        <span>🌾 Live Market Prices</span>
+        <span>🌾 लाइव मार्केट भाव</span>
 
-        <h2>Today's Mandi Highlights</h2>
+        <h2>आज की मंडी हाइलाइट्स</h2>
 
         <p>
-          Stay updated with the latest crop prices from major mandis.
+          प्रमुख मंडियों के नवीनतम फसल भाव से अपडेट रहें।
         </p>
 
       </div>
@@ -24,10 +24,10 @@ const MandiHighlights: React.FC = () => {
       <div className="mandi-table">
 
         <div className="table-header">
-          <span>Crop</span>
-          <span>Market</span>
-          <span>Price</span>
-          <span>Status</span>
+          <span>फसल</span>
+          <span>मंडी</span>
+          <span>कीमत</span>
+          <span>स्थिति</span>
         </div>
 
         {mandiPrices.map((item) => (
@@ -47,10 +47,10 @@ const MandiHighlights: React.FC = () => {
 
             <span className={item.change}>
               {item.change === "up"
-                ? "▲ Up"
+                ? "▲ ऊपर"
                 : item.change === "down"
-                ? "▼ Down"
-                : "▬ Stable"}
+                ? "▼ नीचे"
+                : "▬ स्थिर"}
             </span>
 
           </div>
@@ -60,7 +60,7 @@ const MandiHighlights: React.FC = () => {
 
       <div className="mandi-footer">
         <button onClick={() => navigate("/mandi")}>
-          View All Mandi Prices →
+          सभी मंडी भाव देखें →
         </button>
       </div>
 

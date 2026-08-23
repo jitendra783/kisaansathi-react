@@ -12,8 +12,10 @@ import SoilTips from "./components/SoilTips";
 import SoilTestCard from "./booking/SoilTestCard";
 
 import SoilService from "../../services/soilService";
+import { useLanguage } from "../../context/LanguageContext";
 
 export default function Soil() {
+  const { t } = useLanguage();
 
     const [loading, setLoading] = useState(true);
 
@@ -95,7 +97,7 @@ export default function Soil() {
 
                 <h2>
 
-                    🌱 Loading Soil Information...
+                    🌱 {t("soil.loading")}
 
                 </h2>
 

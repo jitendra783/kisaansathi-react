@@ -1,23 +1,20 @@
 
 import "./About.css";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function About() {
+  const { t } = useLanguage();
+
   return (
     <div className="about-container">
-      <h1>Welcome to Kisaan Sathi</h1>
-      <p>नमस्कार,</p>
+      <h1>{t("about.title")}</h1>
+      <p>{t("about.greeting")},</p>
       <p>
-        <strong>kisaan-sathi.com</strong> ऐप पर आपका स्वागत है। इस वेबसाइट के माध्यम से आपको
-        प्रतिदिन <strong>मंडी भाव</strong> की जानकारी उपलब्ध होगी।
+        <strong>kisaan-sathi.com</strong> {t("about.intro")}
       </p>
-      <p>
-        नीमच जिला, मंदसौर जिला व आसपास के अन्य जिलों के मंडी भाव भी उपलब्ध होंगे
-        व खेती की नई फ़सलों के बारे में जानकारी तथा खेती में बढ़ती तकनीकों के बारे
-        में जानकारी तथा सरकार द्वारा किसानों के लिए चलायी जा रही सभी योजनाओं से
-        सम्बन्धित जानकारी प्राप्त होगी।
-      </p>
-      <p>Founded in 2020 by Kisaan Sathi.</p>
-      <p><strong>Sincerely,</strong></p>
+      <p>{t("about.details")}</p>
+      <p>{t("about.founded")}</p>
+      <p><strong>{t("about.sincerely")},</strong></p>
     </div>
   );
 }

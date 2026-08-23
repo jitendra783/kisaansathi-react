@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Auth.css";
-import { API_BASE_URL } from "../Config.js";
+import { useLanguage } from "../context/LanguageContext";
+import { signup } from "../services/authService";
 
 export default function Signup() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -20,20 +22,20 @@ export default function Signup() {
     setError("");
 
     if (password !== confirmPassword) {
-      setError("Passwords do not match.");
+      setError(t("auth.passwordMismatch"));
       return;
     }
 
     // MUST MATCH your Go backend register payload
     const payload = {
-      name: name,
-      phone: phone,
-      password: password,
-      email: email,
-      district: district,
-      role: "farmer",       // default
-      language: "hindi",    // default
-      soil_type: "",        // empty
+      name,
+      phone,
+      password,
+      email,
+      district,
+      role: "farmer",
+      language: "en",
+      soil_type: "",
       bio: "",
       avatar: "",
       lat: 0,
@@ -43,23 +45,17 @@ export default function Signup() {
     try {
       setLoading(true);
 
-      const response = await fetch(`${API_BASE_URL}/v1/user/register`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
+      const response = await signup(payload);
 
-      if (!response.ok) {
-        const errData = await response.json().catch(() => ({}));
-        setError(errData?.message || "Registration failed");
-        throw new Error("Signup error");
+      if (response.error) {
+        setError(response.message || t("auth.registrationFailed"));
+        return;
       }
 
       navigate("/login");
     } catch (err) {
       console.error("Signup error:", err);
+      setError("Registration failed");
     } finally {
       setLoading(false);
     }
@@ -68,47 +64,47 @@ export default function Signup() {
   return (
     <div className="signup-container">
       <form onSubmit={handleSubmit} className="signup-form" noValidate>
-        <h2>Create a KisaanSathi Account</h2>
+        <h2>{t("auth.signupTitle")}</h2>
 
         {error && <p className="auth-error">{error}</p>}
 
         <label>
-          Full Name:
+          {t("contact.fullName")}:
           <input type="text" required value={name} onChange={(e) => setName(e.target.value)} />
         </label>
 
         <label>
-          Email:
+          {t("auth.email")}:
           <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         </label>
 
         <label>
-          Phone Number:
+          {t("auth.phoneNumber")}:
           <input type="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} />
         </label>
 
         <label>
-          District:
+          {t("auth.district")}:
           <input type="text" required value={district} onChange={(e) => setDistrict(e.target.value)} />
         </label>
 
         <label>
-          Password:
+          {t("auth.password")}:
           <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
         </label>
 
         <label>
-          Confirm Password:
+          {t("auth.confirmPassword")}:
           <input type="password" required value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
         </label>
 
         <button type="submit" className="signup-submit-btn" disabled={loading}>
-          {loading ? "Signing Up..." : "Sign Up"}
+          {loading ? t("auth.signingUp") : t("auth.signup")}
         </button>
 
         <p>
-          Already have an account?{" "}
-          <a href="/login" className="signup-link">Login</a>
+          {t("auth.alreadyHaveAccount")} {" "}
+          <a href="/login" className="signup-link">{t("auth.login")}</a>
         </p>
       </form>
     </div>

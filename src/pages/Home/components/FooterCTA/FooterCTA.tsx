@@ -14,17 +14,16 @@ const FooterCTA: React.FC = () => {
         <div className="cta-content">
 
           <span className="cta-badge">
-            🌱 Need Help?
+            🌱 मदद चाहिए?
           </span>
 
           <h2>
-            Your Farming Partner is Just One Click Away
+            आपका कृषि सहयोगी सिर्फ एक क्लिक दूर है
           </h2>
 
           <p>
-            Whether you need weather updates, mandi prices,
-            crop disease detection, or government scheme
-            guidance, KisaanSathi is always ready to help.
+            चाहे आपको मौसम अपडेट, मंडी भाव, फसल रोग पहचान या
+            सरकारी योजना सलाह चाहिए, किसानसाथी हमेशा मदद के लिए तैयार है।
           </p>
 
           <div className="cta-buttons">
@@ -33,14 +32,14 @@ const FooterCTA: React.FC = () => {
               className="primary-btn"
               onClick={() => navigate("/assistant")}
             >
-              🤖 Ask AI Assistant
+              🤖 एआई सहायक पूछें
             </button>
 
             <button
               className="secondary-btn"
               onClick={() => navigate("/contact")}
             >
-              📞 Contact Us
+              📞 संपर्क करें
             </button>
 
           </div>

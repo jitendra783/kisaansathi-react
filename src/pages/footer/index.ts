@@ -1,0 +1,17 @@
+export { default as TermsOfUsePage } from "./TermsOfUsePage";
+export { default as PrivacyPolicyPage } from "./PrivacyPolicyPage";
+export { default as HyperlinkPolicyPage } from "./HyperlinkPolicyPage";
+export { default as WebsitePoliciesPage } from "./WebsitePoliciesPage";
+export { default as ContentPoliciesPage } from "./ContentPoliciesPage";
+export { default as ContingencyPlanPage } from "./ContingencyPlanPage";
+export { default as DataSharingPolicyPage } from "./DataSharingPolicyPage";
+export { default as AboutUsPage } from "./AboutUsPage";
+export { default as SitemapPage } from "./SitemapPage";
+export { default as FeesPage } from "./FeesPage";
+export { default as ActRulesPoliciesPage } from "./ActRulesPoliciesPage";
+export { default as PermitFeesPage } from "./PermitFeesPage";
+export { default as ManualPage } from "./ManualPage";
+export { default as HomologationPage } from "./HomologationPage";
+export { default as FaqPage } from "./FaqPage";
+export { default as WebInformationManagerPage } from "./WebInformationManagerPage";
+export { default as CalendarPage } from "./CalendarPage";

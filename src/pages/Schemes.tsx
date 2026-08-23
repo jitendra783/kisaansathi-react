@@ -5,6 +5,7 @@ import { FiFilter } from "react-icons/fi";
 import "./Scheme.css";
 import FilterDrawer from "../components/FilterDrawer";
 import { getSchemes } from "../services/schemeService";
+import { useLanguage } from "../context/LanguageContext";
 
 interface Scheme {
   id: number;
@@ -28,6 +29,7 @@ interface Pagination {
 
 export default function Schemes() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   const [schemes, setSchemes] = useState<Scheme[]>([]);
   const [loading, setLoading] = useState(true);
@@ -159,7 +161,7 @@ export default function Schemes() {
   if (loading) {
     return (
       <div className="schemes-container">
-        <h2>Loading schemes...</h2>
+        <h2>{t("schemes.loading")}</h2>
       </div>
     );
   }
@@ -175,14 +177,14 @@ export default function Schemes() {
   return (
     <>
       <div className="schemes-container">
-
-        <h1>📜 Government Schemes</h1>
-
+ 
+        <h1>📜 {t("schemes.title")}</h1>
+ 
         <div className="scheme-toolbar">
-
+ 
           <input
             type="text"
-            placeholder="🔍 Search schemes..."
+            placeholder={`🔍 ${t("schemes.searchPlaceholder")}`}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -194,17 +196,17 @@ export default function Schemes() {
               onClick={() => setShowFilters(true)}
             >
               <FiFilter />
-              Filters
+              {t("schemes.filters")}
             </button>
 
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
             >
-              <option value="name">Sort by Name</option>
-              <option value="state">Sort by State</option>
-              <option value="category">Sort by Category</option>
-              <option value="status">Sort by Status</option>
+              <option value="name">{t("schemes.sortName")}</option>
+              <option value="state">{t("schemes.sortState")}</option>
+              <option value="category">{t("schemes.sortCategory")}</option>
+              <option value="status">{t("schemes.sortStatus")}</option>
             </select>
 
           </div>
@@ -212,8 +214,8 @@ export default function Schemes() {
         </div>
 
         <p>
-          Showing <strong>{filteredSchemes.length}</strong> of{" "}
-          <strong>{pagination.total}</strong> Schemes
+          {t("schemes.showing")} <strong>{filteredSchemes.length}</strong> {t("schemes.of")} {" "}
+          <strong>{pagination.total}</strong> {t("schemes.schemes")}
         </p>
 
         <div className="scheme-grid">

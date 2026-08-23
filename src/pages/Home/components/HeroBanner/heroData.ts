@@ -12,7 +12,7 @@ export const heroSlides: HeroSlide[] = [
     title: "हर कदम किसान के साथ",
     subtitle: "खेती होगी आसान और लाभदायक",
     description:
-      "Weather • Mandi Prices • AI Assistant • Soil Health • Government Schemes",
+      "मौसम • मंडी भाव • AI सहायक • मिट्टी स्वास्थ्य • सरकारी योजनाएँ",
     image: "/images/home-hero-1.png",
   },
   {
@@ -20,7 +20,7 @@ export const heroSlides: HeroSlide[] = [
     title: "मौसम की सटीक जानकारी",
     subtitle: "समय पर सही निर्णय लें",
     description:
-      "Get live weather forecast and rainfall prediction for your farm.",
+      "अपने खेत के लिए लाइव मौसम और बारिश की भविष्यवाणी देखें।",
     image: "/images/home-hero-2.png",
   },
   {
@@ -28,15 +28,15 @@ export const heroSlides: HeroSlide[] = [
     title: "ताज़ा मंडी भाव",
     subtitle: "बेहतर कीमत पर बेचें",
     description:
-      "Compare nearby mandi prices and maximize your profits.",
+      "पास की मंडियों की कीमतों की तुलना करके अधिक लाभ कमाएं।",
     image: "/images/home-hero-3.png",
   },
   {
     id: 4,
-    title: "AI खेती सलाह",
+    title: "एआई खेती सलाह",
     subtitle: "विशेषज्ञ सलाह अब मोबाइल पर",
     description:
-      "Detect crop diseases and receive AI-powered recommendations.",
+      "फसल रोग पहचान करें और एआई आधारित सुझाव प्राप्त करें।",
     image: "/images/home-hero-4.png",
   },
 ];

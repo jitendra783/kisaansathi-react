@@ -11,15 +11,15 @@ const FeatureCards: React.FC = () => {
 
       <div className="feature-header">
         <span className="feature-tag">
-          Why Choose KisaanSathi?
+          किसानसाथी क्यों चुनें?
         </span>
 
         <h2>
-          Smart Agriculture Solutions
+          स्मार्ट कृषि समाधान
         </h2>
 
         <p>
-          Everything a farmer needs in one place to improve productivity and income.
+          किसान के लिए सब कुछ एक ही जगह, ताकि उत्पादकता और आय दोनों बढ़ें।
         </p>
       </div>
 
@@ -39,7 +39,7 @@ const FeatureCards: React.FC = () => {
             <p>{item.description}</p>
 
             <button>
-              Explore →
+              देखें →
             </button>
           </div>
         ))}

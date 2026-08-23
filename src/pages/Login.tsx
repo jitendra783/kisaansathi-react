@@ -1,10 +1,14 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Auth.css";
-import { API_BASE_URL } from "../Config.js";
+import { useLanguage } from "../context/LanguageContext";
+import { useAuth } from "../context/AuthContext";
+import { login as loginUser } from "../services/authService";
 
 export default function Login() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
+  const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -16,32 +20,28 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const res = await fetch(`${API_BASE_URL}/v1/user/login`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email, password }),
-      });
+      const res = await loginUser({ email, password });
 
-      if (!res.ok) {
-        if (res.status === 400) {
-          setError("User not available");
-        } else {
-          setError("Login failed");
-        }
-        throw new Error(`HTTP error ${res.status}`);
+      if (res.error) {
+        setError(res.message || t("auth.loginFailed"));
+        return;
       }
 
-      const data = await res.json();
+      const payload = (res.data ?? {}) as Record<string, any>;
+      const rawUser = payload.user ?? payload.data?.user ?? payload.data ?? payload;
+      const userData = {
+        id: rawUser.id ?? rawUser._id ?? rawUser.userId ?? email,
+        name: rawUser.name ?? rawUser.fullName ?? rawUser.username ?? email.split("@")[0],
+        email: rawUser.email ?? email,
+        avatar: rawUser.avatar ?? rawUser.profileImage ?? rawUser.image ?? undefined,
+      };
 
-      localStorage.setItem("authToken", data.token);
-      localStorage.setItem("userEmail", email);
-      localStorage.setItem("user", JSON.stringify(data.user));
-
+      const token = payload.token ?? payload.data?.token ?? payload.accessToken ?? localStorage.getItem("authToken") ?? undefined;
+      login(userData, token);
       navigate("/profile");
     } catch (err) {
       console.error("Login error:", err);
+      setError(t("auth.loginFailed"));
     } finally {
       setLoading(false);
     }
@@ -50,12 +50,12 @@ export default function Login() {
   return (
     <div className="auth-container">
       <form onSubmit={handleSubmit} className="auth-form">
-        <h2>Login to KisaanSathi</h2>
+        <h2>{t("auth.loginTitle")}</h2>
 
         {error && <p className="auth-error">{error}</p>}
 
         <label>
-          Email:
+          {t("auth.email")}:
           <input
             type="email"
             value={email}
@@ -66,7 +66,7 @@ export default function Login() {
         </label>
 
         <label>
-          Password:
+          {t("auth.password")}:
           <input
             type="password"
             value={password}
@@ -77,13 +77,13 @@ export default function Login() {
         </label>
 
         <button type="submit" className="auth-submit-btn" disabled={loading}>
-          {loading ? "Logging in..." : "Login"}
+          {loading ? t("auth.loggingIn") : t("auth.login")}
         </button>
 
         <p>
-          Don’t have an account?{" "}
+          {t("auth.noAccount")} {" "}
           <a href="/signup" className="auth-link">
-            Sign up
+            {t("auth.signup")}
           </a>
         </p>
       </form>
