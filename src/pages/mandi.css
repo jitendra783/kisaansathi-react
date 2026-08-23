@@ -179,6 +179,44 @@
     padding-top: 10px;
 }
 
+/* Active filter chips */
+.filter-chips{
+    display:flex;
+    gap:10px;
+    padding:12px 20px;
+    flex-wrap:wrap;
+}
+
+.chip{
+    background:#eef7ff;
+    border:1px solid #cde8ff;
+    color:#0b486b;
+    padding:6px 10px;
+    border-radius:20px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+}
+
+.chip-close{
+    background:transparent;
+    border:none;
+    cursor:pointer;
+    font-size:14px;
+    line-height:1;
+    color:#0b486b;
+}
+
+.reset-btn{
+    background:#f5f5f5;
+    border:1px solid #ddd;
+    padding:10px 12px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-left:8px;
+}
+
 .left-panel{
     border-right: 1px solid #eee;
     overflow-y: auto;

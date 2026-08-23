@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import useDebounce from "../hooks/useDebounce";
 import "./mandi.css";
 import { useLanguage } from "../context/LanguageContext";
 import { getMandiPrices } from "../services/mandiService";
@@ -287,7 +288,8 @@ export default function Mandi() {
   const [isLoading, setIsLoading] = useState(true);
   const sectionRef = useRef<HTMLDivElement>(null);
 
-  const debouncedSearch = (null as unknown) as string; // placeholder, we'll use hook below
+  // debounced search using hook
+  const debouncedSearch = useDebounce(search, 300);
 
   useEffect(() => {
     let ignore = false;
@@ -353,20 +355,38 @@ export default function Mandi() {
     () => [...new Set(backendData.mandis.map((m) => m.state))].sort(),
     [backendData.mandis]
   );
-
+ 
   const categories = useMemo(
     () => [...new Set(backendData.crops.map((c) => c.category))].sort(),
     [backendData.crops]
   );
 
+  // counts for chips
+  const stateCounts = useMemo(() => {
+    const map: Record<string, number> = {};
+    backendData.mandis.forEach((m) => {
+      const key = m.state || 'Unknown';
+      map[key] = (map[key] || 0) + 1;
+    });
+    return map;
+  }, [backendData.mandis]);
+
+  const categoryCounts = useMemo(() => {
+    const map: Record<string, number> = {};
+    backendData.crops.forEach((c) => {
+      const key = c.category || 'General';
+      map[key] = (map[key] || 0) + 1;
+    });
+    return map;
+  }, [backendData.crops]);
+
   // use debounced search for better UX
-  import HookPlaceholder from "./HookPlaceholder";
   const filteredList = useMemo(() => {
     if (view === "mandi") {
       const list = backendData.mandis.filter((m) => {
         const searchMatch = m.name
           .toLowerCase()
-          .includes(search.toLowerCase());
+          .includes(debouncedSearch.toLowerCase());
 
         const stateMatch =
           !selectedState || m.state === selectedState;
@@ -381,7 +401,7 @@ export default function Mandi() {
     const crops = backendData.crops.filter((c) => {
       const searchMatch = c.name
         .toLowerCase()
-        .includes(search.toLowerCase());
+        .includes(debouncedSearch.toLowerCase());
 
       const categoryMatch =
         !selectedCategory ||
@@ -588,15 +608,47 @@ export default function Mandi() {
     </select>
   )}
 
-  <select>
-    <option>Name A-Z</option>
-    <option>Name Z-A</option>
+  <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+    <option value="name">Name A-Z</option>
+    <option value="name_desc">Name Z-A</option>
   </select>
 
+  <button className="reset-btn" onClick={() => { setSearch(''); setSelectedState(''); setSelectedCategory(''); setSortBy('name'); setSelected(''); }} title="Reset filters">Reset</button>
+ 
 </div>
-
+ 
         </div>
 
+        {/* Active filter chips */}
+        <div className="filter-chips">
+          {search && (
+            <div className="chip">
+              Search: "{search}"
+              <button className="chip-close" onClick={() => setSearch('')}>×</button>
+            </div>
+          )}
+
+          {selectedState && (
+            <div className="chip">
+              State: {selectedState}
+              <button className="chip-close" onClick={() => setSelectedState('')}>×</button>
+            </div>
+          )}
+
+          {selectedCategory && (
+            <div className="chip">
+              Category: {selectedCategory}
+              <button className="chip-close" onClick={() => setSelectedCategory('')}>×</button>
+            </div>
+          )}
+
+          {sortBy && sortBy !== 'name' && (
+            <div className="chip">
+              Sort: {sortBy === 'name_desc' ? 'Name Z-A' : sortBy}
+              <button className="chip-close" onClick={() => setSortBy('name')}>×</button>
+            </div>
+          )}
+        </div>
 
         <div className="dashboard-body">
 
