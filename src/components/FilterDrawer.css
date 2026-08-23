@@ -1,0 +1,120 @@
+.drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .35);
+    z-index: 999;
+}
+
+.filter-drawer {
+
+    position: fixed;
+    top: 0;
+    right: -380px;
+
+    width: 340px;
+    height: 100vh;
+
+    background: white;
+
+    transition: .35s;
+
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+
+    box-shadow: -6px 0 20px rgba(0, 0, 0, .15);
+}
+
+.filter-drawer.open {
+    right: 0;
+}
+
+.drawer-header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px;
+
+    border-bottom: 1px solid #eee;
+}
+
+.drawer-header h2 {
+
+    display: flex;
+    gap: 10px;
+    align-items: center;
+
+    color: #2e7d32;
+}
+
+.drawer-header button {
+
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.drawer-body {
+
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+.drawer-body label {
+
+    font-weight: 600;
+    color: #555;
+}
+
+.drawer-body select {
+
+    padding: 12px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+}
+
+.drawer-footer {
+
+    margin-top: auto;
+
+    padding: 20px;
+
+    display: flex;
+
+    gap: 12px;
+}
+
+.drawer-footer button {
+
+    flex: 1;
+
+    padding: 12px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.clear {
+
+    background: #f5f5f5;
+}
+
+.apply {
+
+    background: #2e7d32;
+
+    color: white;
+}

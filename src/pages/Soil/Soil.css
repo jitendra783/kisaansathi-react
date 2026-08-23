@@ -1,0 +1,253 @@
+/* =====================================================
+   SOIL PAGE
+   Only Layout Styles
+===================================================== */
+
+:root {
+
+    --soil-primary: #2e7d32;
+    --soil-secondary: #43a047;
+    --soil-bg: #f7fbf6;
+    --soil-card: #ffffff;
+    --soil-text: #1f2937;
+    --soil-subtext: #6b7280;
+    --soil-border: #e5e7eb;
+    --soil-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+
+}
+
+/* =====================================================
+   PAGE
+===================================================== */
+
+.soil-page {
+
+    max-width: 1440px;
+
+    margin: 0 auto;
+
+    padding: 32px 20px 60px;
+
+    background: var(--soil-bg);
+
+    min-height: 100vh;
+
+}
+
+/* =====================================================
+   SECTION
+===================================================== */
+
+.soil-section {
+
+    margin: 60px 0;
+
+}
+
+.section-title {
+
+    font-size: 32px;
+
+    font-weight: 700;
+
+    color: var(--soil-primary);
+
+    margin-bottom: 12px;
+
+}
+
+.section-subtitle {
+
+    font-size: 16px;
+
+    color: var(--soil-subtext);
+
+    margin-bottom: 28px;
+
+    line-height: 1.7;
+
+}
+
+/* =====================================================
+   COMMON GRID
+===================================================== */
+
+.soil-grid {
+
+    display: grid;
+
+    gap: 24px;
+
+}
+
+/* =====================================================
+   COMMON CARD
+===================================================== */
+
+.soil-card {
+
+    background: var(--soil-card);
+
+    border-radius: 18px;
+
+    padding: 24px;
+
+    border: 1px solid var(--soil-border);
+
+    box-shadow: var(--soil-shadow);
+
+}
+
+/* =====================================================
+   LOADING
+===================================================== */
+
+.soil-loading {
+
+    min-height: 70vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-direction: column;
+
+    gap: 16px;
+
+    color: var(--soil-primary);
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+}
+
+.soil-loading::after {
+
+    content: "";
+
+    width: 50px;
+
+    height: 50px;
+
+    border-radius: 50%;
+
+    border: 5px solid #d8ead8;
+
+    border-top-color: var(--soil-primary);
+
+    animation: soil-spin 0.8s linear infinite;
+
+}
+
+@keyframes soil-spin {
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+/* =====================================================
+   ERROR
+===================================================== */
+
+.soil-error {
+
+    background: #fff5f5;
+
+    color: #d32f2f;
+
+    border: 1px solid #ffcdd2;
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+    text-align: center;
+
+    margin: 40px 0;
+
+}
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.soil-empty {
+
+    text-align: center;
+
+    padding: 60px 20px;
+
+    color: var(--soil-subtext);
+
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1024px) {
+
+    .soil-page {
+
+        padding: 24px 18px 50px;
+
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .soil-page {
+
+        padding: 20px 14px 40px;
+
+    }
+
+    .soil-section {
+
+        margin: 40px 0;
+
+    }
+
+    .section-title {
+
+        font-size: 26px;
+
+    }
+
+    .section-subtitle {
+
+        font-size: 15px;
+
+    }
+
+    .soil-card {
+
+        padding: 18px;
+
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .soil-page {
+
+        padding: 16px 12px 30px;
+
+    }
+
+    .section-title {
+
+        font-size: 22px;
+
+    }
+
+}

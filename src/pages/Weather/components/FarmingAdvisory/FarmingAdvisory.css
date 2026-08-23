@@ -1,0 +1,169 @@
+.advisory-section {
+    width: 92%;
+    max-width: 1400px;
+    margin: 70px auto;
+}
+
+.advisory-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.advisory-tag {
+    display: inline-block;
+    padding: 8px 18px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+.advisory-header h2 {
+    margin: 18px 0 12px;
+    font-size: 38px;
+    color: #1b5e20;
+}
+
+.advisory-header p {
+    color: #666;
+    max-width: 700px;
+    margin: auto;
+}
+
+.advisory-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.advisory-card {
+
+    display: flex;
+
+    gap: 20px;
+
+    padding: 28px;
+
+    background: white;
+
+    border-radius: 20px;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .06);
+
+    transition: .3s;
+
+}
+
+.advisory-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 18px 35px rgba(0, 0, 0, .12);
+
+}
+
+.advisory-icon {
+
+    width: 70px;
+
+    height: 70px;
+
+    border-radius: 50%;
+
+    background: #edf7ee;
+
+    color: #2e7d32;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 30px;
+
+    flex-shrink: 0;
+
+}
+
+.advisory-content {
+
+    flex: 1;
+
+}
+
+.priority {
+
+    display: inline-block;
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    color: white;
+
+    font-size: 13px;
+
+    margin-bottom: 10px;
+
+    font-weight: 600;
+
+}
+
+.priority.high {
+
+    background: #e53935;
+
+}
+
+.priority.medium {
+
+    background: #fb8c00;
+
+}
+
+.priority.low {
+
+    background: #43a047;
+
+}
+
+.advisory-content h3 {
+
+    color: #1b5e20;
+
+    margin-bottom: 10px;
+
+}
+
+.advisory-content p {
+
+    color: #555;
+
+    line-height: 1.7;
+
+}
+
+@media(max-width:768px) {
+
+    .advisory-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .advisory-card {
+
+        flex-direction: column;
+
+        text-align: center;
+
+    }
+
+    .advisory-icon {
+
+        margin: auto;
+
+    }
+
+}

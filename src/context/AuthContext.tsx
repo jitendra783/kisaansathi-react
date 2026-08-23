@@ -10,7 +10,7 @@ type User = {
 
 type AuthContextType = {
   user: User;
-  login: (userData: Exclude<User, null>) => void;
+  login: (userData: Exclude<User, null>, token: string) => void;
   logout: () => void;
 };
 
@@ -37,6 +37,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = () => {
     setUser(null);
     localStorage.removeItem("user");
+    localStorage.removeItem("authToken");
   };
 
   return (

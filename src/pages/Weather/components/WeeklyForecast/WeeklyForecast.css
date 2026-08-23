@@ -1,0 +1,175 @@
+.weekly-section {
+    width: 92%;
+    max-width: 1400px;
+    margin: 70px auto;
+}
+
+.weekly-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.weekly-tag {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 30px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+.weekly-header h2 {
+    margin: 18px 0 10px;
+    font-size: 38px;
+    color: #1b5e20;
+}
+
+.weekly-header p {
+    color: #666;
+}
+
+.weekly-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(7, 1fr);
+
+    gap: 18px;
+
+}
+
+.weekly-card {
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 28px;
+
+    text-align: center;
+
+    transition: .3s;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .06);
+
+}
+
+.weekly-card:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow: 0 20px 35px rgba(0, 0, 0, .12);
+
+}
+
+.weekly-card h3 {
+
+    margin: 0;
+
+    color: #2e7d32;
+
+}
+
+.weekly-card small {
+
+    color: #888;
+
+}
+
+.weekly-icon {
+
+    font-size: 64px;
+
+    color: #fbc02d;
+
+    margin: 18px 0;
+
+}
+
+.temp {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-bottom: 15px;
+
+}
+
+.high {
+
+    color: #2e7d32;
+
+    font-size: 26px;
+
+    font-weight: 700;
+
+}
+
+.low {
+
+    color: #888;
+
+    font-size: 22px;
+
+}
+
+.rain {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 6px;
+
+    color: #1976d2;
+
+    font-weight: 600;
+
+}
+
+.rain svg {
+
+    font-size: 22px;
+
+}
+
+@media(max-width:1200px) {
+
+    .weekly-grid {
+
+        grid-template-columns: repeat(4, 1fr);
+
+    }
+
+}
+
+@media(max-width:768px) {
+
+    .weekly-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .weekly-header h2 {
+
+        font-size: 30px;
+
+    }
+
+}
+
+@media(max-width:500px) {
+
+    .weekly-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}

@@ -1,54 +1,166 @@
+/* ===================================
+   ADVISORS PAGE RESPONSIVE DESIGN
+   Mobile-First Approach
+   =================================== */
+
 .advisors-container {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 20px;
+    max-width: 100%;
+    width: 100%;
+    margin: 1.5rem auto;
+    padding: 1rem;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: #234d20;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+@media (min-width: 640px) {
+    .advisors-container {
+        max-width: 95%;
+        margin: 2rem auto;
+        padding: 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .advisors-container {
+        max-width: 900px;
+        margin: 2.5rem auto;
+        padding: 2rem;
+    }
 }
 
 .advisors-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 24px;
+    gap: 1rem;
     justify-content: center;
-    margin-top: 24px;
+    margin-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .advisors-list {
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .advisors-list {
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
 }
 
 .advisor-card {
     background-color: #e5f2d8;
-    box-shadow: 0 6px 22px rgba(37, 145, 83, 0.14);
-    border-radius: 16px;
-    width: 260px;
-    padding: 16px;
+    box-shadow: 0 3px 14px rgba(37, 145, 83, 0.12);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 240px;
+    padding: 1rem;
     display: flex;
-    gap: 16px;
+    gap: 1rem;
     align-items: center;
     cursor: default;
-    transition: box-shadow 0.3s ease;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+    .advisor-card {
+        max-width: 240px;
+        border-radius: 14px;
+        padding: 1.2rem;
+        box-shadow: 0 4px 16px rgba(37, 145, 83, 0.14);
+    }
+}
+
+@media (min-width: 1024px) {
+    .advisor-card {
+        max-width: 260px;
+        border-radius: 16px;
+        padding: 1.25rem;
+        box-shadow: 0 6px 22px rgba(37, 145, 83, 0.14);
+    }
 }
 
 .advisor-card:hover {
-    box-shadow: 0 10px 34px rgba(37, 145, 83, 0.3);
+    box-shadow: 0 6px 24px rgba(37, 145, 83, 0.2);
+    transform: translateY(-2px);
+}
+
+@media (min-width: 1024px) {
+    .advisor-card:hover {
+        box-shadow: 0 10px 34px rgba(37, 145, 83, 0.3);
+        transform: translateY(-4px);
+    }
 }
 
 .advisor-photo {
-    width: 80px;
-    height: 80px;
+    width: 70px;
+    height: 70px;
     border-radius: 50%;
     object-fit: cover;
-    border: 3px solid #259153;
-    box-shadow: 0 2px 8px rgba(37, 145, 83, 0.3);
+    border: 2px solid #259153;
+    box-shadow: 0 2px 6px rgba(37, 145, 83, 0.2);
+    flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+    .advisor-photo {
+        width: 75px;
+        height: 75px;
+        border: 2.5px solid #259153;
+    }
+}
+
+@media (min-width: 1024px) {
+    .advisor-photo {
+        width: 80px;
+        height: 80px;
+        border: 3px solid #259153;
+        box-shadow: 0 2px 8px rgba(37, 145, 83, 0.3);
+    }
 }
 
 .advisor-info h3 {
-    margin: 0 0 6px 0;
-    font-size: 1.3rem;
+    margin: 0 0 0.4rem 0;
+    font-size: 1.1rem;
     font-weight: 700;
 }
 
+@media (min-width: 640px) {
+    .advisor-info h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .advisor-info h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.375rem;
+    }
+}
+
 .advisor-info p {
-    margin: 4px 0;
-    font-size: 1rem;
+    margin: 0.25rem 0;
+    font-size: 0.9rem;
     font-weight: 500;
     color: #416841;
+}
+
+@media (min-width: 640px) {
+    .advisor-info p {
+        font-size: 0.95rem;
+        margin: 0.3rem 0;
+    }
+}
+
+@media (min-width: 1024px) {
+    .advisor-info p {
+        font-size: 1rem;
+        margin: 0.25rem 0;
+    }
 }

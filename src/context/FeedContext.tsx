@@ -1,10 +1,34 @@
-// src/context/FeedContext.jsx
-import { createContext, useState, useContext } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  ReactNode,
+} from "react";
 
-const FeedContext = createContext();
+interface Feed {
+  id: number;
+  type: string;
+  author: string;
+  content: string;
+  likes: number;
+  comments: string[];
+}
 
-export function FeedProvider({ children }) {
-  const [feeds, setFeeds] = useState([
+interface FeedContextType {
+  feeds: Feed[];
+  addFeed: (feed: Feed) => void;
+  likeFeed: (id: number) => void;
+  addComment: (id: number, comment: string) => void;
+}
+
+const FeedContext = createContext<FeedContextType | undefined>(undefined);
+
+interface FeedProviderProps {
+  children: ReactNode;
+}
+
+export function FeedProvider({ children }: FeedProviderProps) {
+  const [feeds, setFeeds] = useState<Feed[]>([
     {
       id: 1,
       type: "blog",
@@ -15,27 +39,53 @@ export function FeedProvider({ children }) {
     },
   ]);
 
-  const addFeed = (feed) => setFeeds([feed, ...feeds]);
-  const likeFeed = (id) =>
-    setFeeds(
-      feeds.map((f) =>
-        f.id === id ? { ...f, likes: f.likes + 1 } : f
+  const addFeed = (feed: Feed) => {
+    setFeeds((prev) => [feed, ...prev]);
+  };
+
+  const likeFeed = (id: number) => {
+    setFeeds((prev) =>
+      prev.map((feed) =>
+        feed.id === id
+          ? { ...feed, likes: feed.likes + 1 }
+          : feed
       )
     );
-  const addComment = (id, comment) =>
-    setFeeds(
-      feeds.map((f) =>
-        f.id === id
-          ? { ...f, comments: [...f.comments, comment] }
-          : f
+  };
+
+  const addComment = (id: number, comment: string) => {
+    setFeeds((prev) =>
+      prev.map((feed) =>
+        feed.id === id
+          ? {
+              ...feed,
+              comments: [...feed.comments, comment],
+            }
+          : feed
       )
     );
+  };
 
   return (
-    <FeedContext.Provider value={{ feeds, addFeed, likeFeed, addComment }}>
+    <FeedContext.Provider
+      value={{
+        feeds,
+        addFeed,
+        likeFeed,
+        addComment,
+      }}
+    >
       {children}
     </FeedContext.Provider>
   );
 }
 
-export const useFeed = () => useContext(FeedContext);
+export function useFeed() {
+  const context = useContext(FeedContext);
+
+  if (!context) {
+    throw new Error("useFeed must be used within FeedProvider");
+  }
+
+  return context;
+}

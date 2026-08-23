@@ -1,0 +1,119 @@
+.schemes-section {
+    padding: 80px 6%;
+    background: #ffffff;
+}
+
+.schemes-header {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-tag {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 30px;
+    background: #edf7ee;
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+.schemes-header h2 {
+    font-size: 42px;
+    margin: 18px 0;
+    color: #1b5e20;
+}
+
+.schemes-header p {
+    color: #666;
+    max-width: 650px;
+    margin: auto;
+}
+
+.schemes-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.scheme-card {
+    border-radius: 22px;
+    padding: 30px;
+    transition: .35s;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .06);
+}
+
+.scheme-card:hover {
+    transform: translateY(-8px);
+}
+
+.scheme-icon {
+    width: 75px;
+    height: 75px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.scheme-card h3 {
+    color: #1b5e20;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.scheme-card p {
+    color: #555;
+    line-height: 1.6;
+    min-height: 70px;
+}
+
+.scheme-benefit {
+    margin: 20px 0;
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 20px;
+    background: #2e7d32;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.scheme-card button {
+    width: 100%;
+    border: none;
+    background: #1b5e20;
+    color: white;
+    padding: 14px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.scheme-card button:hover {
+    background: #145214;
+}
+
+@media(max-width:1100px) {
+    .schemes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:768px) {
+
+    .schemes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .schemes-header h2 {
+        font-size: 32px;
+    }
+
+    .schemes-section {
+        padding: 60px 20px;
+    }
+
+}

@@ -1,17 +1,142 @@
+/* ===================================
+   RECT COMPONENT RESPONSIVE DESIGN
+   Mobile-First Approach
+   =================================== */
+
 .rect {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  margin: 10px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-  font-size: 16px;
-  font-weight: bold;
-  color: #333;
+  /* Keep any SVG/img inside the card from overflowing */
+  overflow: hidden;
+  border-radius: 10px;
+
+  /* Let CSS Grid / parent control spacing; component should not add margin */
+  margin: 0;
+
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.12);
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #234d20;
   cursor: pointer;
-  transition: transform 0.2s;
+
+  background-color: lightgreen;
+  user-select: none;
+  box-sizing: border-box;
+  padding: 0.75rem;
+
+  /* Allow responsive scaling but keep it bounded.
+     Note: inline styles from Rect.tsx (width/height) should override these. */
+  width: clamp(120px, 16vw, 160px);
+  height: clamp(80px, 12vw, 140px);
+
+  min-width: 100px;
+  min-height: 70px;
+  max-width: 180px;
+  max-height: 180px;
+
+  position: relative;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    filter 200ms ease,
+    outline-color 200ms ease;
 }
 
-.rect:hover {
-  transform: scale(1.05);
+.rect::after {
+  content: '';
+  position: absolute;
+  inset: -60% -40% auto -40%;
+  height: 120px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0;
+  transform: rotate(12deg) translateX(-35%);
+  transition: opacity 200ms ease, transform 700ms ease;
+  pointer-events: none;
 }
+
+
+/* Home feature tiles use CSS Grid packing; force zero margin inside grid */
+.features .rect {
+  margin: 0 !important;
+}
+
+/* SVG inside the Rect tiles: take ~1/4 screen width */
+.rect svg {
+  width: clamp(48px, 25vw, 100px);
+  height: auto;
+  max-height: 90px;
+  display: block;
+}
+
+.rect img {
+  width: clamp(48px, 25vw, 100px);
+  height: auto;
+  max-height: 90px;
+  display: block;
+}
+
+
+@media (min-width: 640px) {
+  .rect {
+    border-radius: 10px;
+    margin: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    font-size: 0.95rem;
+    min-width: 110px;
+    min-height: 75px;
+    max-height: 160px;
+    padding: 0.875rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rect {
+    border-radius: 8px;
+    margin: 0;
+    font-size: 1rem;
+    min-width: 120px;
+    min-height: 80px;
+    max-height: 170px;
+    padding: 1rem;
+  }
+}
+
+
+.rect:hover {
+  transform: scale(1.04);
+  box-shadow: 0 22px 45px rgba(16, 185, 129, 0.22);
+  filter: saturate(1.05);
+}
+
+.rect:hover::after {
+  opacity: 1;
+  transform: rotate(12deg) translateX(20%);
+}
+
+@media (min-width: 640px) {
+  .rect:hover {
+    transform: scale(1.045);
+  }
+}
+
+@media (min-width: 1024px) {
+  .rect:hover {
+    transform: scale(1.055);
+  }
+}
+
+.rect:focus-visible {
+  outline: 3px solid rgba(250, 204, 21, 0.7);
+  outline-offset: 3px;
+}
+
+.rect:active {
+  transform: scale(0.98);
+}
+

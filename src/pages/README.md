@@ -1,0 +1,1 @@
+Drop Navbar.tsx into src/components and replace Navbar.css with your own or extend it.

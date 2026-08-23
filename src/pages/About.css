@@ -1,28 +1,84 @@
+/* ===================================
+   ABOUT PAGE RESPONSIVE DESIGN
+   Mobile-First Approach
+   =================================== */
+
 .about-container {
-    max-width: 700px;
-    margin: 24px auto;
-    padding: 16px 24px;
+    max-width: 100%;
+    width: 100%;
+    margin: 1rem auto;
+    padding: 1rem;
     background-color: #f9fafb;
-    border-radius: 12px;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08);
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     color: #1f2937;
     line-height: 1.6;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+@media (min-width: 640px) {
+    .about-container {
+        max-width: 85%;
+        margin: 1.5rem auto;
+        padding: 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+}
+
+@media (min-width: 1024px) {
+    .about-container {
+        max-width: 700px;
+        margin: 1.5rem auto;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    }
 }
 
 .about-container h1 {
     color: #166534;
     font-weight: 700;
-    margin-bottom: 16px;
-    font-size: 2rem;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
     text-align: center;
 }
 
+@media (min-width: 640px) {
+    .about-container h1 {
+        font-size: 1.75rem;
+        margin-bottom: 1.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .about-container h1 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
 .about-container p {
-    margin-bottom: 12px;
-    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+@media (min-width: 640px) {
+    .about-container p {
+        font-size: 1rem;
+        margin-bottom: 1.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .about-container p {
+        font-size: 1.1rem;
+    }
 }
 
 .about-container strong {
     color: #15803d;
+    font-weight: 600;
 }
