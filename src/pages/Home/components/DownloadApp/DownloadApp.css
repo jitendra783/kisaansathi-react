@@ -1,6 +1,6 @@
 .download-section {
     padding: 90px 6%;
-    background: #f8fbf5;
+    background: #f1f3ef;
 }
 
 .download-container {
@@ -8,7 +8,7 @@
     grid-template-columns: 1.2fr 1fr;
     gap: 60px;
     align-items: center;
-    background: linear-gradient(135deg, #1b5e20, #43a047);
+    background: linear-gradient(135deg, #e8f8e9, #43a047);
     border-radius: 28px;
     padding: 60px;
     color: white;
@@ -16,7 +16,7 @@
 
 .download-tag {
     display: inline-block;
-    background: rgba(255, 255, 255, .18);
+    background: #10110f2e;
     padding: 8px 18px;
     border-radius: 30px;
     margin-bottom: 25px;

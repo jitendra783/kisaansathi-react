@@ -6,26 +6,26 @@ export interface AppFeature {
 export const appFeatures: AppFeature[] = [
   {
     id: 1,
-    title: "Live Weather Forecast",
+    title: "लाइव मौसम पूर्वानुमान",
   },
   {
     id: 2,
-    title: "Real-Time Mandi Prices",
+    title: "रियल-टाइम मंडी भाव",
   },
   {
     id: 3,
-    title: "AI Crop Doctor",
+    title: "एआई फसल डॉक्टर",
   },
   {
     id: 4,
-    title: "Government Schemes",
+    title: "सरकारी योजनाएं",
   },
   {
     id: 5,
-    title: "Soil Health Reports",
+    title: "मिट्टी स्वास्थ्य रिपोर्ट",
   },
   {
     id: 6,
-    title: "Community Support",
+    title: "समुदाय सहायता",
   },
 ];

@@ -79,7 +79,8 @@ export const KisaanAPI = {
 
   getMandiBhav: () => apiFetch("/v1/mandibhav"),
 
-  getMandiPrices: () => apiFetch("/v1/mandi/prices"),
+  // accepts optional query string (e.g. "search=foo&state=MP&sort=name")
+  getMandiPrices: (query?: string) => apiFetch(`/v1/mandi/prices${query ? `?${query}` : ""}`),
 
   getCropPrices: (crop: string) =>
     apiFetch(`/v1/mandi/crop/${crop}`),

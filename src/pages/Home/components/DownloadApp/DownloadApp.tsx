@@ -13,19 +13,19 @@ const DownloadApp: React.FC = () => {
         <div className="download-content">
 
           <span className="download-tag">
-            📱 Mobile Application
+            📱 मोबाइल ऐप
           </span>
 
           <h2>
-            Take KisaanSathi
+            किसानसाथी को
             <br />
-            Everywhere You Go
+            अपने साथ रखें
           </h2>
 
           <p>
-            Download the KisaanSathi mobile app to get live weather,
-            mandi prices, AI farming assistance, government schemes,
-            and expert guidance anytime, anywhere.
+            किसानसाथी मोबाइल ऐप डाउनलोड करें और कहीं भी, कभी भी
+            लाइव मौसम, मंडी भाव, एआई खेती सहायता, सरकारी योजनाएं
+            और विशेषज्ञ मार्गदर्शन प्राप्त करें।
           </p>
 
           <div className="feature-list">
@@ -68,7 +68,7 @@ const DownloadApp: React.FC = () => {
 
           <div className="qr-card">
 
-            <h4>Scan QR</h4>
+            <h4>क्यूआर स्कैन करें</h4>
 
             <img
               src="/images/qr-code.png"

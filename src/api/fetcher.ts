@@ -63,7 +63,7 @@ export async function apiFetch<T = any>(
       error: false,
       status: response.status,
       message: body?.message,
-      data: body?.data,
+      data: body?.data ?? body,
     };
 
   } catch (error) {

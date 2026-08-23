@@ -35,7 +35,7 @@ const HeroBanner: React.FC = () => {
         <div className="hero-content">
 
           <span className="hero-badge">
-            🌾 Welcome to KisaanSathi
+            🌾 किसानसाथी में आपका स्वागत है
           </span>
 
           <h1>{slide.title}</h1>
@@ -46,11 +46,11 @@ const HeroBanner: React.FC = () => {
 
           <div className="hero-buttons">
             <button className="primary-btn">
-              Explore Services
+              सेवाएं देखें
             </button>
 
             <button className="secondary-btn">
-              Download App
+              ऐप डाउनलोड करें
             </button>
           </div>
 

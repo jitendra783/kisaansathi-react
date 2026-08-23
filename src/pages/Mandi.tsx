@@ -1,5 +1,8 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import "./mandi.css";
+import { useLanguage } from "../context/LanguageContext";
+import { getMandiPrices } from "../services/mandiService";
+import { API_BASE_URL } from "../Config";
 
 interface Mandi {
   name: string;
@@ -14,16 +17,28 @@ interface Crop {
 interface MandiPrice {
   crop: string;
   price: number;
-  unit: string;
+  unit?: string;
+  // Normalized optional fields from backend
+  min?: number;
+  modal?: number;
+  max?: number;
+  arrivalDate?: string;
+  date?: string;
 }
 
 interface CropPrice {
   mandi: string;
   price: number;
-  unit: string;
+  unit?: string;
+  // Normalized optional fields from backend
+  min?: number;
+  modal?: number;
+  max?: number;
+  arrivalDate?: string;
+  date?: string;
 }
 
-const mandis: Mandi[] = [
+const fallbackMandis: Mandi[] = [
   { name: "Delhi", state: "Delhi" },
   { name: "Mumbai", state: "Maharashtra" },
   { name: "Jaipur", state: "Rajasthan" },
@@ -34,7 +49,7 @@ const mandis: Mandi[] = [
   { name: "Hyderabad", state: "Telangana" },
 ];
 
-const crops: Crop[] = [
+const fallbackCrops: Crop[] = [
   { name: "Wheat", category: "Cereals" },
   { name: "Rice", category: "Cereals" },
   { name: "Maize", category: "Cereals" },
@@ -43,7 +58,7 @@ const crops: Crop[] = [
   { name: "Sugarcane", category: "Cash Crops" },
 ];
 
-const mandiPrices: Record<string, MandiPrice[]> = {
+const fallbackMandiPrices: Record<string, MandiPrice[]> = {
   Delhi: [
     { crop: "Wheat", price: 2100, unit: "₹/quintal" },
     { crop: "Rice", price: 2200, unit: "₹/quintal" },
@@ -86,15 +101,14 @@ const mandiPrices: Record<string, MandiPrice[]> = {
   ],
 };
 
-const cropPrices: Record<string, CropPrice[]> = {};
-
-Object.entries(mandiPrices).forEach(([mandi, prices]) => {
+const fallbackCropPrices: Record<string, CropPrice[]> = {};
+Object.entries(fallbackMandiPrices).forEach(([mandi, prices]) => {
   prices.forEach((item) => {
-    if (!cropPrices[item.crop]) {
-      cropPrices[item.crop] = [];
+    if (!fallbackCropPrices[item.crop]) {
+      fallbackCropPrices[item.crop] = [];
     }
 
-    cropPrices[item.crop].push({
+    fallbackCropPrices[item.crop].push({
       mandi,
       price: item.price,
       unit: item.unit,
@@ -102,18 +116,218 @@ Object.entries(mandiPrices).forEach(([mandi, prices]) => {
   });
 });
 
+const normalizeMandiResponse = (response: any) => {
+  const fallback = {
+    mandis: fallbackMandis,
+    crops: fallbackCrops,
+    mandiPrices: fallbackMandiPrices,
+    cropPrices: fallbackCropPrices,
+  };
+
+  const rawData = Array.isArray(response)
+    ? response
+    : Array.isArray(response?.data)
+      ? response.data
+      : Array.isArray(response?.items)
+        ? response.items
+        : Array.isArray(response?.prices)
+          ? response.prices
+          : Array.isArray(response?.results)
+            ? response.results
+            : [];
+
+  if (!rawData.length) return fallback;
+
+  const mandisMap = new Map<string, Mandi>();
+  const cropsMap = new Map<string, Crop>();
+  const mandiPricesMap: Record<string, MandiPrice[]> = {};
+  const cropPricesMap: Record<string, CropPrice[]> = {};
+
+  const toText = (value: unknown) =>
+    typeof value === "string" ? value.trim() : "";
+
+  const toNumber = (value: unknown) => {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : 0;
+  };
+
+  rawData.forEach((item: any) => {
+    const mandiName =
+      toText(item.mandi) ||
+      toText(item.market) ||
+      toText(item.name) ||
+      toText(item.mandiName) ||
+      toText(item.marketName) ||
+      toText(item.district) ||
+      "Unknown Mandi";
+
+    const stateName =
+      toText(item.state) ||
+      toText(item.stateName) ||
+      toText(item.location) ||
+      toText(item.marketState) ||
+      toText(item.region) ||
+      "India";
+
+    const cropName =
+      toText(item.crop) ||
+      toText(item.cropName) ||
+      toText(item.commodity) ||
+      toText(item.productName) ||
+      "Unknown Crop";
+
+    const category =
+      toText(item.category) ||
+      toText(item.cropCategory) ||
+      toText(item.type) ||
+      "General";
+
+    const unit =
+      toText(item.unit) ||
+      toText(item.priceUnit) ||
+      "₹/quintal";
+
+    const price = toNumber(
+      item.modal_price ??
+      item.price ??
+      item.currentPrice ??
+      item.marketPrice ??
+      item.rate ??
+      item.pricePerQuintal ??
+      item.min_price
+    );
+
+    if (!mandisMap.has(mandiName)) {
+      mandisMap.set(mandiName, { name: mandiName, state: stateName });
+    }
+
+    if (!cropsMap.has(cropName)) {
+      cropsMap.set(cropName, { name: cropName, category });
+    }
+
+    if (!mandiPricesMap[mandiName]) {
+      mandiPricesMap[mandiName] = [];
+    }
+
+    const existingMandiCrop = mandiPricesMap[mandiName].find(
+      (entry) => entry.crop === cropName
+    );
+
+    // also pick up min/modal/max and arrival date if backend provides them
+    const minVal = toNumber(
+      item.min_price ?? item.MinPrice ?? item.minPrice ?? item.min
+    );
+
+    const modalVal = toNumber(
+      item.modal_price ?? item.ModalPrice ?? item.modalPrice ?? item.modal ?? item.price
+    );
+
+    const maxVal = toNumber(
+      item.max_price ?? item.MaxPrice ?? item.maxPrice ?? item.max
+    );
+
+    const arrivalDate =
+      toText(item.arrival_date ?? item.ArrivalDate ?? item.arrivalDate ?? item.date ?? item.price_date);
+
+    if (!existingMandiCrop) {
+      mandiPricesMap[mandiName].push({
+        crop: cropName,
+        price,
+        unit,
+        min: minVal || undefined,
+        modal: modalVal || undefined,
+        max: maxVal || undefined,
+        arrivalDate: arrivalDate || undefined,
+        date: arrivalDate || undefined,
+      });
+    }
+
+    if (!cropPricesMap[cropName]) {
+      cropPricesMap[cropName] = [];
+    }
+
+    const existingCropMandi = cropPricesMap[cropName].find(
+      (entry) => entry.mandi === mandiName
+    );
+
+    if (!existingCropMandi) {
+      cropPricesMap[cropName].push({
+        mandi: mandiName,
+        price,
+        unit,
+        min: minVal || undefined,
+        modal: modalVal || undefined,
+        max: maxVal || undefined,
+        arrivalDate: arrivalDate || undefined,
+        date: arrivalDate || undefined,
+      });
+    }
+  });
+
+  if (!mandisMap.size) return fallback;
+
+  return {
+    mandis: Array.from(mandisMap.values()),
+    crops: Array.from(cropsMap.values()),
+    mandiPrices: mandiPricesMap,
+    cropPrices: cropPricesMap,
+  };
+};
+
 export default function Mandi() {
+  const { t } = useLanguage();
   const [view, setView] = useState<"mandi" | "crop">("mandi");
-
   const [selected, setSelected] = useState("");
-
   const [search, setSearch] = useState("");
-
   const [selectedState, setSelectedState] = useState("");
-
   const [selectedCategory, setSelectedCategory] = useState("");
-
+  const [sortBy, setSortBy] = useState("name");
+  const [backendData, setBackendData] = useState(() => normalizeMandiResponse(null));
+  const [rawApiData, setRawApiData] = useState<any>(null);
+  const [isLoading, setIsLoading] = useState(true);
   const sectionRef = useRef<HTMLDivElement>(null);
+
+  const debouncedSearch = (null as unknown) as string; // placeholder, we'll use hook below
+
+  useEffect(() => {
+    let ignore = false;
+
+    const loadPrices = async (queryParams?: { search?: string; state?: string; sort?: string; view?: string }) => {
+      try {
+        setIsLoading(true);
+        const response = await getMandiPrices(queryParams);
+
+        if (ignore) return;
+
+        const apiUrl = `${API_BASE_URL}/v1/mandi/prices` + (queryParams ? `?${new URLSearchParams(queryParams as any).toString()}` : '');
+        if (!response.error && response.data) {
+          // store raw response and normalized data
+          setRawApiData({ url: apiUrl, status: response.status, ok: true, body: response.data });
+          setBackendData(normalizeMandiResponse(response.data));
+        } else {
+          // capture whatever body or error message exists to help debug
+          setRawApiData({ url: apiUrl, status: response.status ?? 0, ok: false, body: response.data ?? response });
+          setBackendData(normalizeMandiResponse(null));
+        }
+      } catch {
+        if (!ignore) {
+          setRawApiData(null);
+          setBackendData(normalizeMandiResponse(null));
+        }
+      } finally {
+        if (!ignore) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    // kick off initial load without filters
+    loadPrices();
+
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   const scrollToSection = () => {
     if (!sectionRef.current) return;
@@ -136,18 +350,20 @@ export default function Mandi() {
   };
 
   const states = useMemo(
-    () => [...new Set(mandis.map((m) => m.state))].sort(),
-    []
+    () => [...new Set(backendData.mandis.map((m) => m.state))].sort(),
+    [backendData.mandis]
   );
 
   const categories = useMemo(
-    () => [...new Set(crops.map((c) => c.category))].sort(),
-    []
+    () => [...new Set(backendData.crops.map((c) => c.category))].sort(),
+    [backendData.crops]
   );
 
+  // use debounced search for better UX
+  import HookPlaceholder from "./HookPlaceholder";
   const filteredList = useMemo(() => {
     if (view === "mandi") {
-      return mandis.filter((m) => {
+      const list = backendData.mandis.filter((m) => {
         const searchMatch = m.name
           .toLowerCase()
           .includes(search.toLowerCase());
@@ -157,9 +373,12 @@ export default function Mandi() {
 
         return searchMatch && stateMatch;
       });
+
+      if (sortBy === 'name') return list.sort((a,b) => a.name.localeCompare(b.name));
+      return list;
     }
 
-    return crops.filter((c) => {
+    const crops = backendData.crops.filter((c) => {
       const searchMatch = c.name
         .toLowerCase()
         .includes(search.toLowerCase());
@@ -170,12 +389,85 @@ export default function Mandi() {
 
       return searchMatch && categoryMatch;
     });
+
+    if (sortBy === 'name') return crops.sort((a,b) => a.name.localeCompare(b.name));
+    return crops;
   }, [
     view,
     search,
     selectedState,
     selectedCategory,
+    backendData,
+    sortBy,
   ]);
+
+  // Format price for display: show '-' when value is null/undefined/0 or non-finite
+  const formatPriceDisplay = (val?: number, unit?: string) => {
+    if (val == null || !Number.isFinite(val) || val === 0) return '-';
+    return `${val} ${unit ?? ''}`.trim();
+  };
+
+  // items for currently selected mandi/crop
+  const selectedItems = useMemo(() => {
+    if (!selected) return [];
+    return view === 'mandi'
+      ? backendData.mandiPrices[selected] || []
+      : backendData.cropPrices[selected] || [];
+  }, [view, selected, backendData]);
+
+  // aggregate summary values for summary row
+  const summary = useMemo(() => {
+    if (!selectedItems || !selectedItems.length) return null;
+    // prefer modal if available
+    const modalItem = selectedItems.find((it) => it.modal && Number.isFinite(it.modal) && it.modal !== 0);
+    const modal = modalItem ? modalItem.modal : (selectedItems[0].price ?? null);
+    const min = selectedItems.reduce((acc, it) => {
+      const v = it.min ?? it.price ?? 0; return acc == null ? v : Math.min(acc, v);
+    }, null as number | null);
+    const max = selectedItems.reduce((acc, it) => {
+      const v = it.max ?? it.price ?? 0; return acc == null ? v : Math.max(acc, v);
+    }, null as number | null);
+    // latest arrival date
+    const date = selectedItems.map(it => it.arrivalDate ?? it.date ?? '').filter(Boolean).sort().slice(-1)[0] ?? '';
+    return { modal, min, max, date };
+  }, [selectedItems]);
+
+  // Parse raw API response into a short human-friendly message for debug
+  const parseApiDebugMessage = (raw: any): string | null => {
+    if (!raw) return null;
+    const status = raw.status ?? 0;
+    const ok = raw.ok ?? false;
+    const body = raw.body;
+    const url = raw.url ?? '';
+
+    if (!ok) {
+      if (status === 0) return `Network error/CORS — could not reach ${url}`;
+      if (status === 401) return 'Unauthorized (401) — please login.';
+      if (status === 403) return 'Forbidden (403) — access denied.';
+      if (status === 404) return `Endpoint not found (404): ${url}`;
+      if (status >= 500) return `Server error (${status}) — check backend logs.`;
+
+      const msg = body?.Message || body?.message || body?.error || body?.detail || (typeof body === 'string' ? body : null);
+      if (msg) {
+        const lc = String(msg).toLowerCase();
+        if (lc.includes('relation') || lc.includes('sql') || lc.includes('syntax') || lc.includes('panic') || lc.includes('error')) {
+          return `Backend error: ${msg}`;
+        }
+        return String(msg);
+      }
+
+      return `Request failed with status ${status}`;
+    }
+
+    // ok === true
+    if (Array.isArray(body) && body.length === 0) return 'No data returned (empty array).';
+    if (body == null) return 'No data returned from API.';
+    if (body.data && Array.isArray(body.data) && body.data.length === 0) return 'No data returned (data array empty).';
+
+    return null;
+  };
+
+  const apiDebugMessage = useMemo(() => parseApiDebugMessage(rawApiData), [rawApiData]);
 
   const handleViewChange = (
     value: "mandi" | "crop"
@@ -195,29 +487,61 @@ export default function Mandi() {
   return (
     <div className="mandi-container">
 
-      <h1>🌾 Mandi Bhav</h1>
+      <h1>🌾 {t("mandi.title")}</h1>
 
       <div className="mandi-intro">
         <p style={{ fontWeight: 700, fontSize: "18px" }}>
-          जाने क्या है आज के मण्डी भाव
+          {t("mandi.introTag")}
         </p>
 
         <p>
-          आज के मंडी भाव जानने के लिए नीचे अलग-अलग शहरों की मंडियों तथा
-          फसलों की जानकारी उपलब्ध है।
+          {t("mandi.introDetail1")}
         </p>
 
         <p>
-          Compare mandi prices across India and quickly find the best prices
-          for your crops.
+          {t("mandi.introDetail2")}
         </p>
       </div>
 
       <div ref={sectionRef} className="mandi-dashboard">
 
+        {isLoading && (
+         <div className="mandi-loading">
+           Loading latest mandi prices from backend...
+         </div>
+        )}
+
+        {/* Top summary */}
+        <div className="summary-row">
+          {selected ? (
+            <div className="summary-inner">
+              <div className="summary-left">
+                <h3>{view === 'mandi' ? `${selected} Mandi` : `${selected} Crop`}</h3>
+                <div className="summary-meta">
+                  <span>Items: {selectedItems.length}</span>
+                  <span>• State/Country: { (backendData.mandis.find(m=>m.name===selected)?.state) ?? '-' }</span>
+                </div>
+              </div>
+
+              <div className="summary-right">
+                <div className="modal-badge">
+                  <div className="modal-label">Modal</div>
+                  <div className="modal-value">{summary ? formatPriceDisplay(summary.modal ?? undefined, selectedItems[0]?.unit) : '-'}</div>
+                </div>
+
+                <div className="minmax">
+                  <div>Min: <strong>{summary ? formatPriceDisplay(summary.min ?? undefined, selectedItems[0]?.unit) : '-'}</strong></div>
+                  <div>Max: <strong>{summary ? formatPriceDisplay(summary.max ?? undefined, selectedItems[0]?.unit) : '-'}</strong></div>
+                  <div>Date: <strong>{summary?.date ?? '-'}</strong></div>
+                </div>
+              </div>
+            </div>
+          ) : null }
+        </div>
+
         <div className="dashboard-header">
 
-         <div className="filter-row">
+         <div className="filter-row sticky">
 
   <input
     type="text"
@@ -345,6 +669,12 @@ export default function Mandi() {
 
                 </div>
 
+                {apiDebugMessage && (
+                  <div className="api-error">
+                    <strong>API Issue:</strong> {apiDebugMessage}
+                  </div>
+                )}
+
                 <table className="price-table">
 
                   <thead>
@@ -357,7 +687,10 @@ export default function Mandi() {
                           : "Mandi"}
                       </th>
 
-                      <th>Price</th>
+                      <th>Min</th>
+                      <th>Modal</th>
+                      <th>Max</th>
+                      <th>Date</th>
 
                     </tr>
 
@@ -366,25 +699,27 @@ export default function Mandi() {
                   <tbody>
 
                     {view === "mandi"
-                      ? mandiPrices[selected]?.map(
+                      ? (backendData.mandiPrices[selected] || []).map(
                         (item) => (
-                          <tr key={item.crop}>
+                          <tr key={`${selected}-${item.crop}`}>
                             <td>{item.crop}</td>
 
-                            <td>
-                              {item.price} {item.unit}
-                            </td>
+                            <td>{formatPriceDisplay(item.min ?? item.price, item.unit)}</td>
+                            <td className={item.modal != null && Number.isFinite(item.modal) && item.modal !== 0 ? 'modal-highlight' : undefined}>{formatPriceDisplay(item.modal ?? item.price, item.unit)}</td>
+                            <td>{formatPriceDisplay(item.max ?? item.price, item.unit)}</td>
+                            <td>{item.arrivalDate ?? item.date ?? '-'}</td>
                           </tr>
                         )
                       )
-                      : cropPrices[selected]?.map(
+                      : (backendData.cropPrices[selected] || []).map(
                         (item) => (
-                          <tr key={item.mandi}>
+                          <tr key={`${selected}-${item.mandi}`}>
                             <td>{item.mandi}</td>
 
-                            <td>
-                              {item.price} {item.unit}
-                            </td>
+                            <td>{formatPriceDisplay(item.min ?? item.price, item.unit)}</td>
+                            <td className={item.modal != null && Number.isFinite(item.modal) && item.modal !== 0 ? 'modal-highlight' : undefined}>{formatPriceDisplay(item.modal ?? item.price, item.unit)}</td>
+                            <td>{formatPriceDisplay(item.max ?? item.price, item.unit)}</td>
+                            <td>{item.arrivalDate ?? item.date ?? '-'}</td>
                           </tr>
                         )
                       )}
@@ -392,6 +727,7 @@ export default function Mandi() {
                   </tbody>
 
                 </table>
+
 
               </>
 

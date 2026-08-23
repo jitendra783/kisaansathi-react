@@ -32,15 +32,15 @@ function CropPage() {
   }, []);
 
   if (loading) {
-    return <h3>Loading...</h3>;
+    return <h3>लोड हो रहा है...</h3>;
   }
 
   return (
     <div className="container">
-      <h2>Crops</h2>
+      <h2>फसलें</h2>
 
       {crops.length === 0 ? (
-        <p>No crops found.</p>
+        <p>कोई फसल नहीं मिली।</p>
       ) : (
         crops.map((crop) => (
           <div key={crop.id} className="crop-card">

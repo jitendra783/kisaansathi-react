@@ -24,6 +24,24 @@ import NotFound from "./pages/NotFound";
 import Crop from "./pages/Crop";
 import ApiTest from "./pages/ApiTest";
 
+import TermsOfUsePage from "./pages/footer/TermsOfUsePage";
+import PrivacyPolicyPage from "./pages/footer/PrivacyPolicyPage";
+import HyperlinkPolicyPage from "./pages/footer/HyperlinkPolicyPage";
+import WebsitePoliciesPage from "./pages/footer/WebsitePoliciesPage";
+import ContentPoliciesPage from "./pages/footer/ContentPoliciesPage";
+import ContingencyPlanPage from "./pages/footer/ContingencyPlanPage";
+import DataSharingPolicyPage from "./pages/footer/DataSharingPolicyPage";
+import AboutUsPage from "./pages/footer/AboutUsPage";
+import SitemapPage from "./pages/footer/SitemapPage";
+import FeesPage from "./pages/footer/FeesPage";
+import ActRulesPoliciesPage from "./pages/footer/ActRulesPoliciesPage";
+import PermitFeesPage from "./pages/footer/PermitFeesPage";
+import ManualPage from "./pages/footer/ManualPage";
+import HomologationPage from "./pages/footer/HomologationPage";
+import FaqPage from "./pages/footer/FaqPage";
+import WebInformationManagerPage from "./pages/footer/WebInformationManagerPage";
+import CalendarPage from "./pages/footer/CalendarPage";
+
 function App() {
   return (
     <FeedProvider>
@@ -40,6 +58,23 @@ function App() {
         <Route path="/schemes/:id" element={<SchemeDetail />} />
         <Route path="/crop" element={<Crop />} />
         <Route path="/test" element={<ApiTest />} />
+        <Route path="/terms" element={<TermsOfUsePage />} />
+        <Route path="/privacy" element={<PrivacyPolicyPage />} />
+        <Route path="/hyperlink-policy" element={<HyperlinkPolicyPage />} />
+        <Route path="/website-policies" element={<WebsitePoliciesPage />} />
+        <Route path="/content-policies" element={<ContentPoliciesPage />} />
+        <Route path="/contingency-plan" element={<ContingencyPlanPage />} />
+        <Route path="/data-sharing" element={<DataSharingPolicyPage />} />
+        <Route path="/about-us" element={<AboutUsPage />} />
+        <Route path="/sitemap" element={<SitemapPage />} />
+        <Route path="/fees" element={<FeesPage />} />
+        <Route path="/act-rules-policies" element={<ActRulesPoliciesPage />} />
+        <Route path="/permit-fees" element={<PermitFeesPage />} />
+        <Route path="/manual" element={<ManualPage />} />
+        <Route path="/homologation" element={<HomologationPage />} />
+        <Route path="/faq" element={<FaqPage />} />
+        <Route path="/web-info-manager" element={<WebInformationManagerPage />} />
+        <Route path="/calendar" element={<CalendarPage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
 

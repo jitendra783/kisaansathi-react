@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./ContactUs.css";
+import { useLanguage } from "../context/LanguageContext";
 
 interface WhatsAppCardProps {
   name: string;
@@ -8,6 +9,7 @@ interface WhatsAppCardProps {
 }
 
 function WhatsAppCard({ name, phone, message }: WhatsAppCardProps) {
+  const { t } = useLanguage();
   const encodedMessage = encodeURIComponent(message || "Hello, I would like to contact you.");
   const whatsappLink = `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodedMessage}`;
 
@@ -21,13 +23,14 @@ function WhatsAppCard({ name, phone, message }: WhatsAppCardProps) {
         rel="noopener noreferrer"
         className="whatsapp-button"
       >
-        Chat on WhatsApp
+        {t("contact.chat")}
       </a>
     </div>
   );
 }
 
 export default function ContactUs() {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -47,16 +50,16 @@ export default function ContactUs() {
 
     // TODO: Replace with real API integration
     console.log("Form submitted:", formData);
-    setStatus("Thank you for contacting us! We will get back to you shortly.");
+    setStatus(t("contact.status"));
     setFormData({ name: "", email: "", subject: "", message: "" });
   };
 
   return (
     <section className="contact-whatsapp-container">
       <form onSubmit={handleSubmit} className="contact-form" noValidate>
-        <h2>Contact Us</h2>
+        <h2>{t("contact.title")}</h2>
 
-        <label htmlFor="name">Full Name:</label>
+        <label htmlFor="name">{t("contact.fullName")}:</label>
         <input
           id="name"
           type="text"
@@ -64,10 +67,10 @@ export default function ContactUs() {
           required
           value={formData.name}
           onChange={handleChange}
-          placeholder="Your full name"
+          placeholder={t("contact.fullName")}
         />
 
-        <label htmlFor="email">Email Address:</label>
+        <label htmlFor="email">{t("contact.emailAddress")}:</label>
         <input
           id="email"
           type="email"
@@ -78,7 +81,7 @@ export default function ContactUs() {
           placeholder="your.email@example.com"
         />
 
-        <label htmlFor="subject">Subject:</label>
+        <label htmlFor="subject">{t("contact.subject")}:</label>
         <input
           id="subject"
           type="text"
@@ -86,10 +89,10 @@ export default function ContactUs() {
           required
           value={formData.subject}
           onChange={handleChange}
-          placeholder="Subject of your message"
+          placeholder={t("contact.subject")}
         />
 
-        <label htmlFor="message">Message:</label>
+        <label htmlFor="message">{t("contact.message")}:</label>
         <textarea
           id="message"
           name="message"
@@ -97,11 +100,11 @@ export default function ContactUs() {
           required
           value={formData.message}
           onChange={handleChange}
-          placeholder="Write your message here"
+          placeholder={t("contact.message")}
         />
 
         <button type="submit" className="contact-submit-btn">
-          Send Message
+          {t("contact.sendMessage")}
         </button>
 
         {status && <p className="contact-status">{status}</p>}

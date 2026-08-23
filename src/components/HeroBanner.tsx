@@ -15,31 +15,31 @@ export default function HeroBanner({ className }: { className?: string }) {
   const banners: Banner[] = [
     {
       imgSrc: 'images/banner_1.png',
-      alt: 'Banner 1',
+      alt: 'बैनर 1',
     },
     {
       imgSrc: 'images/banner_2.png',
-      alt: 'Banner 2',
+      alt: 'बैनर 2',
     },
     {
       imgSrc: 'images/banner_3.png',
-      alt: 'Banner 3',
+      alt: 'बैनर 3',
     },
     {
       imgSrc: 'images/banner_4.png',
-      alt: 'Banner 4',
+      alt: 'बैनर 4',
     },
     {
       imgSrc: 'images/kp_logo.png',
-      alt: 'KisaanSathi Logo',
+      alt: 'किसानसाथी लोगो',
     },
     {
       imgSrc: 'images/KisaanSathi_UI_Screens.png',
-      alt: 'KisaanSathi UI Screens',
+      alt: 'किसानसाथी यूआई स्क्रीन',
     },
     {
       imgSrc: 'images/Soil_Testing_Google_Form_Banner_2x.png',
-      alt: 'Soil Health Banner',
+      alt: 'मिट्टी स्वास्थ्य बैनर',
       onClick: () => navigate('/soilhealth'),
     },
   ];
@@ -63,11 +63,11 @@ export default function HeroBanner({ className }: { className?: string }) {
   return (
     <section
       className={`banner-slider ${className ?? ''}`}
-      aria-label="Promotional banners"
+      aria-label="प्रमोशनल बैनर"
     >
       <button
         onClick={prevSlide}
-        aria-label="Previous Slide"
+        aria-label="पिछला स्लाइड"
         className="slider-btn prev-btn"
         type="button"
       >
@@ -96,7 +96,7 @@ export default function HeroBanner({ className }: { className?: string }) {
 
       <button
         onClick={nextSlide}
-        aria-label="Next Slide"
+        aria-label="अगला स्लाइड"
         className="slider-btn next-btn"
         type="button"
       >
