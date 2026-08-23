@@ -88,8 +88,8 @@ export default function Community() {
   // Use sampleFeeds if no context data:
   const feeds = useFeed()?.feeds || sampleFeeds;
 
-  const likeFeed = useFeed()?.likeFeed || ((id: number) => {});
-  const addComment = useFeed()?.addComment || ((id: number, comment: string) => {});
+  const likeFeed = useFeed()?.likeFeed || (() => {});
+  const addComment = useFeed()?.addComment || (() => {});
 
   return (
     <div className="community-container">

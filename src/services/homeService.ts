@@ -6,4 +6,5 @@ export const getVideos = () => KisaanAPI.getVideos();
 
 export const getFeeds = () => KisaanAPI.getFeeds();
 
-export const getForecast = () => KisaanAPI.getForecast();
+export const getForecast = (lat: number, lng: number) =>
+    KisaanAPI.getForecast(lat, lng);
