@@ -361,24 +361,7 @@ export default function Mandi() {
     [backendData.crops]
   );
 
-  // counts for chips
-  const stateCounts = useMemo(() => {
-    const map: Record<string, number> = {};
-    backendData.mandis.forEach((m) => {
-      const key = m.state || 'Unknown';
-      map[key] = (map[key] || 0) + 1;
-    });
-    return map;
-  }, [backendData.mandis]);
 
-  const categoryCounts = useMemo(() => {
-    const map: Record<string, number> = {};
-    backendData.crops.forEach((c) => {
-      const key = c.category || 'General';
-      map[key] = (map[key] || 0) + 1;
-    });
-    return map;
-  }, [backendData.crops]);
 
   // use debounced search for better UX
   const filteredList = useMemo(() => {
