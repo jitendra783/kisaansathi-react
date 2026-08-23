@@ -343,9 +343,6 @@
         box-shadow: 0 4px 16px rgba(37, 145, 83, 0.5);
     }
 }
-    box-shadow: 0 4px 16px rgba(37, 145, 83, 0.5);
-    transition: background-color 0.3s ease;
-}
 
 .signup-submit-btn:hover,
 .signup-submit-btn:focus {

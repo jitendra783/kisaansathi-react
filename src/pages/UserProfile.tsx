@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import "./UserProfile.css";
 import { API_BASE_URL } from "../Config.js";
 import { FaPencilAlt } from "react-icons/fa";

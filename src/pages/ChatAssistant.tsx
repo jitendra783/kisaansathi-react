@@ -1,8 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import "./ChatAssistant.css";
 import { FiArrowRight } from "react-icons/fi"; // arrow icon
-import { useNavigate } from "react-router-dom";
-import Advisors from "./Advisors";  
+import { useNavigate } from "react-router-dom"; 
 
 
 export default function ChatAssistant() {
